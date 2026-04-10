@@ -1,0 +1,131 @@
+---
+title: "Highlights, bookmarks, and marks in Sioyek PDF viewer"
+description: "Annotate documents with 26-color highlights, named text bookmarks, and single-character marks. Navigate, search, delete, and export all annotation types."
+---
+
+Sioyek stores all annotations — highlights, bookmarks, and marks — in a database separate from the PDF file. This means your annotations are preserved even if you move or replace the PDF. You can also embed annotations directly into a PDF to share them with readers using other viewers.
+
+## Highlights
+
+Sioyek provides 26 highlight colors, one for each letter of the alphabet (for example, `y` is Yellow, `g` is Green, `r` is Red). Each color has a distinct name so you can build a consistent annotation system across your documents.
+
+### Adding and deleting highlights
+
+<Steps>
+  <Step title="Select text">
+    Click and drag to select the text you want to highlight.
+  </Step>
+  <Step title="Press h then a letter">
+    Press `h` followed by a letter `a`–`z` to apply that color. For example, `hy` highlights in Yellow, `hg` in Green, `hb` in Blue.
+  </Step>
+  <Step title="Delete a highlight">
+    Left-click on an existing highlight to select it, then press `dh` to delete it.
+  </Step>
+</Steps>
+
+### Navigating highlights
+
+| Key | Action |
+|-----|--------|
+| `gh` | Open highlight list for the current document |
+| `gH` | Open highlight list for all documents |
+| `gnh` | Jump to the next highlight in the current document |
+| `gNh` | Jump to the previous highlight in the current document |
+
+### Highlight color reference
+
+<AccordionGroup>
+  <Accordion title="All 26 highlight colors">
+    | Letter | Color name |
+    |--------|------------|
+    | `a` | Amethyst |
+    | `b` | Blue |
+    | `c` | Caramel |
+    | `d` | Damson |
+    | `e` | Ebony |
+    | `f` | Forest |
+    | `g` | Green |
+    | `h` | Honeydew |
+    | `i` | Iron |
+    | `j` | Jade |
+    | `k` | Khaki |
+    | `l` | Lime |
+    | `m` | Mallow |
+    | `n` | Navy |
+    | `o` | Orpiment |
+    | `p` | Pink |
+    | `q` | Quagmire |
+    | `r` | Red |
+    | `s` | Sky |
+    | `t` | Turquoise |
+    | `u` | Uranium |
+    | `v` | Violet |
+    | `w` | Wine |
+    | `x` | Xanthin |
+    | `y` | Yellow |
+    | `z` | Zinnia |
+  </Accordion>
+</AccordionGroup>
+
+You can customize any highlight color in `prefs_user.config` using `highlight_color_<letter>` with RGB values between 0 and 1. For example:
+
+```ini
+highlight_color_y    1.0 1.0 0.0
+highlight_color_g    0.17 0.81 0.28
+```
+
+## Bookmarks
+
+Bookmarks are named locations that persist across sessions. Unlike marks, every bookmark has a descriptive text label you choose when creating it, and all bookmarks are global (visible across all documents).
+
+### Adding and deleting bookmarks
+
+| Key | Action |
+|-----|--------|
+| `b` | Add a bookmark at the current location — a text input opens for you to enter a name |
+| `db` | Delete the bookmark closest to the current location |
+
+### Navigating bookmarks
+
+| Key | Action |
+|-----|--------|
+| `gb` | Open bookmark list for the current document |
+| `gB` | Open bookmark list for all documents |
+
+<Note>
+By default (`sort_bookmarks_by_location 1`), the bookmark list is sorted by page position rather than creation time. Set `sort_bookmarks_by_location 0` in `prefs_user.config` to sort by creation time instead.
+</Note>
+
+## Marks
+
+Marks are single-character named positions, inspired by vim's mark system. They are ideal for temporarily saving your place before jumping away to check a figure or definition.
+
+### Setting and jumping to marks
+
+| Key | Action |
+|-----|--------|
+| `m` + letter | Set a mark at the current location with that letter as its name |
+| `` ` `` + letter | Jump to the mark with that letter |
+
+### Local vs. global marks
+
+- **Lowercase letters** (`ma`, `mb`, …) create marks local to the current document. Each document has its own set of lowercase marks.
+- **Uppercase letters** (`mA`, `mB`, …) create global marks shared across all documents. Jumping to an uppercase mark will open the associated document if it is not already open.
+
+<Tip>
+A typical workflow: you are reading a proof that references a theorem on a different page. Press `mm` to mark your current position, navigate to the theorem, then press `` `m `` to return exactly where you left off.
+</Tip>
+
+## Exporting and embedding annotations
+
+### Embed into PDF
+
+The `embed_annotations` command writes your highlights and bookmarks into a new PDF file so they are visible in other PDF readers. Run it from the command palette (`:`) by typing `embed_annotations`.
+
+### Export and import data
+
+You can export all Sioyek annotation data to a JSON file using the `export` command and import it back with the `import` command. This is useful for backing up annotations or migrating them to a new machine.
+
+<Warning>
+Importing data merges it with your existing annotations. Duplicate entries may be created if you import the same file twice.
+</Warning>

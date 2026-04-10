@@ -1,0 +1,173 @@
+---
+title: "Install Sioyek on Windows, macOS, and Linux"
+description: "Install Sioyek using official installers, Homebrew, Flathub, Linux package managers (Arch AUR, Alpine, Debian, NixOS, openSUSE), or build from source."
+---
+
+Sioyek provides official installers for all major platforms. You can also install it through your operating system's package manager or build from source if you need the latest development changes.
+
+<Tabs>
+  <Tab title="Windows">
+    ## Official installer
+
+    Download the latest Windows installer from the [Sioyek releases page](https://github.com/ahrm/sioyek/releases) and run it.
+
+    ## Build from source
+
+    <Steps>
+      <Step title="Install Visual Studio">
+        Install Visual Studio 2019 or a newer version. The Community edition is free.
+      </Step>
+      <Step title="Install Qt 5">
+        Install Qt 5 and make sure `qmake` is available in your `PATH`.
+      </Step>
+      <Step title="Clone and build">
+        Open a 64-bit Visual Studio Developer Command Prompt and run:
+
+        ```bat
+        git clone --recursive --branch development https://github.com/ahrm/sioyek
+        cd sioyek
+        build_windows.bat
+        ```
+      </Step>
+    </Steps>
+  </Tab>
+
+  <Tab title="macOS">
+    ## Homebrew cask
+
+    ```bash
+    brew install --cask sioyek
+    ```
+
+    <Warning>
+      If macOS shows "sioyek is damaged and cannot be opened", this is a macOS quarantine issue with downloaded apps. See the [relevant discussion](https://github.com/ahrm/sioyek/discussions/1156#discussioncomment-10822738) for the fix.
+    </Warning>
+
+    ## Official installer
+
+    Download the latest macOS package from the [Sioyek releases page](https://github.com/ahrm/sioyek/releases).
+
+    ## Build from source
+
+    <Steps>
+      <Step title="Remove any Homebrew Qt 6">
+        If you have Qt 6 installed via Homebrew, uninstall it first to avoid conflicts.
+      </Step>
+      <Step title="Install Xcode">
+        Install Xcode from the Mac App Store.
+      </Step>
+      <Step title="Install Qt 6 via aqtinstall">
+        ```bash
+        pip install aqtinstall
+        cd /path/to/qt
+        aqt install-qt mac desktop 6.8.2 clang_64 -m all
+        export Qt6_DIR=/path/to/qt/6.8.2/macos/
+        export QT_PLUGIN_PATH=/path/to/qt/6.8.2/macos/plugins
+        export PKG_CONFIG_PATH=/path/to/qt/6.8.2/macos/lib/pkgconfig
+        export QML2_IMPORT_PATH=/path/to/qt/6.8.2/macos/qml
+        export PATH="/path/to/qt/6.8.2/macos/bin:$PATH"
+        ```
+      </Step>
+      <Step title="Clone, build, and install">
+        ```bash
+        git clone --recursive --branch development https://github.com/ahrm/sioyek
+        cd sioyek
+        chmod +x build_mac.sh
+        MAKE_PARALLEL=8 ./build_mac.sh
+        mv build/sioyek.app /Applications/
+        sudo codesign --force --sign - --deep /Applications/sioyek.app
+        ```
+      </Step>
+    </Steps>
+  </Tab>
+
+  <Tab title="Linux">
+    ## Official installer
+
+    Download the latest Linux package from the [Sioyek releases page](https://github.com/ahrm/sioyek/releases).
+
+    ## Flathub
+
+    ```bash
+    flatpak install flathub com.github.ahrm.sioyek
+    ```
+
+    ## Package managers
+
+    The following packages are maintained by third-party contributors. Use them at your own risk — if you report a bug, mention which package you are using.
+
+    | Distribution | Package | Maintainer |
+    |---|---|---|
+    | Arch Linux | [AUR: sioyek](https://aur.archlinux.org/packages/sioyek) | @goggle |
+    | Arch Linux | [AUR: sioyek-git](https://aur.archlinux.org/packages/sioyek-git/) | @randomn4me |
+    | Arch Linux | [AUR: sioyek-appimage](https://aur.archlinux.org/packages/sioyek-appimage/) | @DhruvaSambrani |
+    | Alpine | [sioyek](https://pkgs.alpinelinux.org/packages?name=sioyek) | @jirutka |
+    | Debian | [sioyek](https://packages.debian.org/sioyek) | @viccie30 |
+    | Ubuntu | [sioyek](https://packages.ubuntu.com/sioyek) | @viccie30 |
+    | NixOS | [sioyek](https://search.nixos.org/packages?channel=unstable&show=sioyek) | @podocarp |
+    | openSUSE | [Publishing](https://build.opensuse.org/package/show/Publishing/sioyek) | @uncomfyhalomacro |
+
+    ## Build from source
+
+    <Tabs>
+      <Tab title="Fedora">
+        ```bash
+        sudo dnf install qt5-qtbase-devel qt5-qtbase-static qt5-qt3d-devel harfbuzz-devel
+        git clone --recursive --branch development https://github.com/ahrm/sioyek
+        cd sioyek
+        ./build_linux.sh
+        ```
+      </Tab>
+      <Tab title="Debian / Ubuntu">
+        <Steps>
+          <Step title="Install Qt 5">
+            Install Qt 5 and confirm `qmake` is in your `PATH`:
+
+            ```bash
+            qmake --version
+            ```
+
+            The output should reference Qt 5.x.
+          </Step>
+          <Step title="Install libharfbuzz">
+            ```bash
+            sudo apt install libharfbuzz-dev
+            ```
+          </Step>
+          <Step title="Clone and build">
+            ```bash
+            git clone --recursive --branch development https://github.com/ahrm/sioyek
+            cd sioyek
+            ./build_linux.sh
+            ```
+          </Step>
+        </Steps>
+      </Tab>
+      <Tab title="Generic">
+        <Steps>
+          <Step title="Install Qt 5">
+            Install Qt 5 from your distribution's package manager and confirm `qmake` is in your `PATH`:
+
+            ```bash
+            qmake --version
+            ```
+          </Step>
+          <Step title="Install libharfbuzz">
+            Install `libharfbuzz-dev` (or the equivalent for your distribution).
+          </Step>
+          <Step title="Clone and build">
+            ```bash
+            git clone --recursive --branch development https://github.com/ahrm/sioyek
+            cd sioyek
+            ./build_linux.sh
+            ```
+          </Step>
+        </Steps>
+      </Tab>
+    </Tabs>
+
+    <Note>
+      If you are building the development branch, you need Qt 6.7 or 6.8. Qt 5 builds are only supported on the stable release branch.
+    </Note>
+  </Tab>
+</Tabs>

@@ -1,0 +1,159 @@
+---
+title: "Define custom shell commands in Sioyek"
+description: "Create custom Sioyek commands that run shell scripts in the context of the current document, using new_command and execute_command in prefs_user.config."
+---
+
+Sioyek lets you define custom commands that invoke shell programs, passing context about the currently open document as arguments. You can bind these commands to keys just like any built-in command, making it easy to integrate Sioyek with external tools and scripts.
+
+## Defining a custom command
+
+Add a `new_command` entry to your `prefs_user.config` file. The first field is the command name (must start with `_`), the rest is the shell invocation:
+
+```
+new_command    _my_command_name    python /path/to/script.py %{file_name} %{paper_name}
+```
+
+<Note>
+  `prefs_user.config` lives in your Sioyek configuration directory. Open it from within Sioyek using the `prefs_user` command (bound to `:` then typing `prefs_user`).
+</Note>
+
+## Template variables
+
+Use these placeholders in the command string to pass document context to your script:
+
+| Variable | Description |
+|---|---|
+| `%1` | Full path of the current file |
+| `%2` | File name of the current file |
+| `%{file_name}` | File name of the current file (same as `%2`) |
+| `%{paper_name}` | Paper name detected by Sioyek's heuristic |
+| `%{sioyek_path}` | Path to the Sioyek executable |
+
+The `paper_downloader.py` script in the repository uses these variables to download papers on demand:
+
+```
+execute_command_l    python /path/to/paper_downloader.py "%{sioyek_path}" "%{paper_name}"
+control_click_command    execute_command_l
+```
+
+## Binding a custom command to a key
+
+Once you have defined `_my_command_name` in `prefs_user.config`, add a binding in `keys_user.config`:
+
+```
+_my_command_name    <A-p>
+```
+
+Key syntax follows the same rules as built-in commands:
+
+| Syntax | Meaning |
+|---|---|
+| `k` | Press `k` |
+| `<C-k>` | `Ctrl+k` |
+| `<A-k>` | `Alt+k` |
+| `K` | `Shift+k` |
+| `<C-K>` | `Ctrl+Shift+k` |
+| `gg` | Press `g` twice |
+
+## The `execute_predefined_command` approach (older method)
+
+An older mechanism uses lettered slots in `prefs_user.config`:
+
+```
+execute_command_a    some_command %1 %2
+execute_command_x    another_command %2
+```
+
+Bind `execute_predefined_command` to a key in `keys_user.config`:
+
+```
+execute_predefined_command    <A-e>
+```
+
+Press `<A-e>` and then `x` to run `another_command` with the current file name.
+
+<Warning>
+  This approach is deprecated. Prefer `new_command` for all new scripts.
+</Warning>
+
+## Ad-hoc shell execution with `execute`
+
+The `execute` command opens a prompt where you type a shell command at runtime. The `%1` and `%2` variables are still available:
+
+```
+execute    <A-x>
+```
+
+Press `<A-x>`, type `xdg-open %1`, and press Enter to open the current file in your default application.
+
+## Running commands at startup
+
+Use `startup_commands` in `prefs_user.config` to run one or more commands when Sioyek starts. Separate multiple commands with a semicolon:
+
+```
+startup_commands    toggle_visual_scroll;toggle_dark_mode
+```
+
+## Mouse click commands
+
+You can bind any command — including custom ones — to modified mouse clicks:
+
+```
+shift_click_command        some_command
+control_click_command      some_command
+alt_click_command          some_command
+shift_right_click_command  some_command
+control_right_click_command some_command
+alt_right_click_command    some_command
+```
+
+## Example: open the current paper on Google Scholar
+
+<Steps>
+  <Step title="Write the shell script">
+    Create `open_scholar.sh`:
+
+    ```bash
+    #!/bin/bash
+    # Open the current paper on Google Scholar by its filename (without extension)
+    xdg-open "https://scholar.google.com/scholar?q=$(basename "$1" .pdf)"
+    ```
+
+    Make it executable:
+
+    ```bash
+    chmod +x /path/to/open_scholar.sh
+    ```
+  </Step>
+
+  <Step title="Register the command in prefs_user.config">
+    ```
+    new_command    _open_scholar    bash /path/to/open_scholar.sh %1
+    ```
+  </Step>
+
+  <Step title="Bind it to a key in keys_user.config">
+    ```
+    _open_scholar    <A-s>
+    ```
+  </Step>
+
+  <Step title="Use it">
+    Press `Alt+s` while reading any paper. Your browser opens Google Scholar pre-filled with the paper's file name.
+  </Step>
+</Steps>
+
+## Example: download a paper by name on Ctrl+click
+
+The `paper_downloader.py` script uses the Crossref API and PyPaperBot to download papers by title. Configure it in `prefs_user.config`:
+
+```
+execute_command_l    python /path/to/paper_downloader.py "%{sioyek_path}" "%{paper_name}"
+control_click_command    execute_command_l
+```
+
+Hold `Ctrl` and click on a paper title inside Sioyek to download and open the referenced paper.
+
+<Note>
+  `paper_downloader.py` requires the `PyPaperBot` and `habanero` Python packages. See the script's docstring for details.
+</Note>

@@ -1,0 +1,269 @@
+---
+title: "Display and appearance configuration reference"
+description: "All Sioyek display configuration options for colors, background, dark mode, fonts, status bar, page separator, and window sizing in prefs_user.config."
+---
+
+Sioyek's display options control every visual aspect of the viewer — from background and highlight colors to font sizes, status bar styling, and window layout. All options are set in `prefs_user.config`. Values take effect on the next launch unless otherwise noted.
+
+## Colors
+
+<AccordionGroup>
+  <Accordion title="Background colors">
+    <ParamField body="background_color" type="RGB" default="0.97 0.97 0.97">
+      Background color of the application canvas — the area visible when a page is narrower than the window. Specify as three space-separated values between 0.0 and 1.0 for red, green, and blue.
+
+      ```text
+      background_color    0.97 0.97 0.97
+      ```
+    </ParamField>
+
+    <ParamField body="dark_mode_background_color" type="RGB" default="0.0 0.0 0.0">
+      Background color used when dark mode is active.
+
+      ```text
+      dark_mode_background_color    0.0 0.0 0.0
+      ```
+    </ParamField>
+
+    <ParamField body="dark_mode_contrast" type="float" default="0.8">
+      Dims white areas in dark mode to reduce eye strain. Accepts values from 0.0 (fully dimmed) to 1.0 (no dimming).
+
+      ```text
+      dark_mode_contrast    0.8
+      ```
+    </ParamField>
+
+    <ParamField body="custom_background_color" type="RGB" default="0.180 0.204 0.251">
+      Background color applied when you run the `toggle_custom_color` command. Useful for a personal color scheme that is distinct from both the default and dark mode.
+
+      ```text
+      custom_background_color    0.180 0.204 0.251
+      ```
+    </ParamField>
+
+    <ParamField body="custom_text_color" type="RGB" default="0.847 0.871 0.914">
+      Text color applied when you run `toggle_custom_color`. Pair with `custom_background_color` to create a readable custom theme.
+
+      ```text
+      custom_text_color    0.847 0.871 0.914
+      ```
+    </ParamField>
+  </Accordion>
+
+  <Accordion title="Highlight and mark colors">
+    <ParamField body="text_highlight_color" type="RGB" default="1.0 1.0 0.0">
+      Color of the selection highlight shown while you drag to select text with the mouse.
+
+      ```text
+      text_highlight_color    1.0 1.0 0.0
+      ```
+    </ParamField>
+
+    <ParamField body="visual_mark_color" type="RGBA" default="0.0 0.0 0.0 0.1">
+      Color of the ruler overlay displayed when you hold the right mouse button. Accepts four components: red, green, blue, and alpha (opacity).
+
+      ```text
+      visual_mark_color    0.0 0.0 0.0 0.1
+      ```
+    </ParamField>
+
+    <ParamField body="search_highlight_color" type="RGB" default="0.0 1.0 0.0">
+      Color used to highlight text that matches a search query.
+
+      ```text
+      search_highlight_color    0.0 1.0 0.0
+      ```
+    </ParamField>
+
+    <ParamField body="link_highlight_color" type="RGB" default="0.0 0.0 1.0">
+      Color of the overlay drawn over PDF hyperlinks when link highlighting is active. Link highlighting is off by default; enable it with the `toggle_highlight` command.
+
+      ```text
+      link_highlight_color    0.0 0.0 1.0
+      ```
+    </ParamField>
+
+    <ParamField body="synctex_highlight_color" type="RGB" default="1.0 0.0 1.0">
+      Color of the highlight shown when a SyncTeX forward search locates a line in the PDF.
+
+      ```text
+      synctex_highlight_color    1.0 0.0 1.0
+      ```
+    </ParamField>
+  </Accordion>
+</AccordionGroup>
+
+## Dark mode
+
+<ParamField body="default_dark_mode" type="0 or 1" default="0" deprecated>
+  Enables dark mode on startup when set to `1`. This option is deprecated. Add `toggle_dark_mode` to `startup_commands` instead for reliable startup behavior.
+
+  ```text
+  # Preferred approach
+  startup_commands    toggle_dark_mode
+  ```
+</ParamField>
+
+## Fonts
+
+<ParamField body="ui_font" type="string">
+  Name of the font used for all UI text, including menus, the status bar, and list overlays. If not set, Sioyek uses the system default font.
+
+  ```text
+  ui_font    Noto Sans
+  ```
+</ParamField>
+
+<ParamField body="font_size" type="integer">
+  Size of the UI font in points. Affects menus and overlay text. If not set, the system default size is used.
+
+  ```text
+  font_size    16
+  ```
+</ParamField>
+
+## Status bar
+
+<ParamField body="status_bar_color" type="RGB">
+  Background color of the status bar shown at the bottom of the window. If not set, Sioyek uses a default color derived from the theme.
+
+  ```text
+  status_bar_color    0.0 0.0 0.0
+  ```
+</ParamField>
+
+<ParamField body="status_bar_text_color" type="RGB">
+  Text color used inside the status bar.
+
+  ```text
+  status_bar_text_color    1.0 1.0 1.0
+  ```
+</ParamField>
+
+<ParamField body="status_bar_font_size" type="integer">
+  Font size for status bar text in points. Independent of `font_size`.
+
+  ```text
+  status_bar_font_size    14
+  ```
+</ParamField>
+
+## Page separator
+
+<ParamField body="page_separator_width" type="integer" default="2">
+  Width of the line drawn between pages, in pixels.
+
+  ```text
+  page_separator_width    2
+  ```
+</ParamField>
+
+<ParamField body="page_separator_color" type="RGB" default="0.9 0.9 0.9">
+  Color of the line drawn between adjacent pages.
+
+  ```text
+  page_separator_color    0.9 0.9 0.9
+  ```
+</ParamField>
+
+## Window size and position
+
+Use these options to set the default size and position of Sioyek's windows on startup. You can copy the current window geometry to your clipboard using the `copy_window_size_config` command.
+
+<AccordionGroup>
+  <Accordion title="Single-window layout (no helper)">
+    <ParamField body="single_main_window_size" type="width height">
+      Default size of the main window when the helper window is closed, in pixels.
+
+      ```text
+      single_main_window_size    1200 900
+      ```
+    </ParamField>
+
+    <ParamField body="single_main_window_move" type="x y">
+      Default position of the main window when the helper window is closed, in pixels from the top-left of the screen.
+
+      ```text
+      single_main_window_move    100 50
+      ```
+    </ParamField>
+  </Accordion>
+
+  <Accordion title="Two-window layout (with helper)">
+    <ParamField body="main_window_size" type="width height">
+      Default size of the main window when the helper window is open.
+
+      ```text
+      main_window_size    800 900
+      ```
+    </ParamField>
+
+    <ParamField body="main_window_move" type="x y">
+      Default position of the main window when the helper window is open.
+
+      ```text
+      main_window_move    0 50
+      ```
+    </ParamField>
+
+    <ParamField body="helper_window_size" type="width height">
+      Default size of the helper window.
+
+      ```text
+      helper_window_size    800 900
+      ```
+    </ParamField>
+
+    <ParamField body="helper_window_move" type="x y">
+      Default position of the helper window.
+
+      ```text
+      helper_window_move    820 50
+      ```
+    </ParamField>
+  </Accordion>
+</AccordionGroup>
+
+## Rendering
+
+<ParamField body="linear_filter" type="0 or 1">
+  Enables linear texture filtering instead of nearest-neighbor sampling. This can improve sharpness on high-DPI displays but has no effect on standard screens.
+
+  ```text
+  linear_filter    1
+  ```
+</ParamField>
+
+<ParamField body="should_draw_unrendered_pages" type="0 or 1" default="0">
+  When set to `1`, displays a checkerboard pattern on pages that have not yet been rendered. When set to `0`, unrendered pages are left blank.
+
+  ```text
+  should_draw_unrendered_pages    1
+  ```
+</ParamField>
+
+<ParamField body="rerender_overview" type="0 or 1" default="1">
+  When set to `1`, the overview window is re-rendered at the correct resolution for its size, producing a sharp image. When set to `0`, Sioyek reuses the existing render, which may appear blurry but uses less power.
+
+  ```text
+  rerender_overview    1
+  ```
+</ParamField>
+
+## Overview window
+
+<ParamField body="overview_size" type="width height">
+  Size of the overview popup window as a fraction of the screen size. Both values must be between 0.0 and 1.0. For example, `0.5 0.5` makes the overview half the width and half the height of the screen.
+
+  ```text
+  overview_size    0.5 0.5
+  ```
+</ParamField>
+
+<ParamField body="overview_offset" type="x y">
+  Offset of the overview window center from the screen center, as a fraction of screen size. Both values range from -1.0 to 1.0. `0.0 0.0` centers the overview on screen.
+
+  ```text
+  overview_offset    0.0 0.0
+  ```
+</ParamField>

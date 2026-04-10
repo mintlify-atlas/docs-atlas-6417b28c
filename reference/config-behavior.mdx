@@ -1,0 +1,470 @@
+---
+title: "Navigation and behavior configuration reference"
+description: "All Sioyek navigation and behavioral configuration options for zoom, scrolling, search, window management, startup, and mouse behavior in prefs_user.config."
+---
+
+Sioyek's behavioral options control how you navigate documents, how search works, what happens on startup, and how the interface responds to mouse input. All options belong in `prefs_user.config`.
+
+## Navigation
+
+<ParamField body="zoom_inc_factor" type="float" default="1.2">
+  Multiplier applied to the zoom level on each `zoom_in` or `zoom_out` command. A value of `1.2` increases zoom by 20% per step.
+
+  ```text
+  zoom_inc_factor    1.2
+  ```
+</ParamField>
+
+<ParamField body="vertical_move_amount" type="float" default="1.0">
+  Distance in inches scrolled by the `move_up` and `move_down` commands.
+
+  ```text
+  vertical_move_amount    1.0
+  ```
+</ParamField>
+
+<ParamField body="horizontal_move_amount" type="float" default="1.0">
+  Distance in inches scrolled by the `move_left` and `move_right` commands.
+
+  ```text
+  horizontal_move_amount    1.0
+  ```
+</ParamField>
+
+<ParamField body="move_screen_ratio" type="float" default="0.5">
+  Fraction of the visible screen height moved by the `screen_down` and `screen_up` commands. A value below 1.0 preserves reading context by keeping some overlap between consecutive screen positions.
+
+  ```text
+  move_screen_ratio    0.5
+  ```
+</ParamField>
+
+<ParamField body="fit_to_page_width_ratio" type="float" default="0.75">
+  Target ratio of page width to window width used by the `fit_to_page_width_ratio` command. A value of `0.75` fits the page to 75% of the window width, leaving margins visible.
+
+  ```text
+  fit_to_page_width_ratio    0.75
+  ```
+</ParamField>
+
+<ParamField body="wheel_zoom_on_cursor" type="0 or 1" default="0">
+  When set to `1`, mouse-wheel zoom centers on the cursor position. When set to `0`, zoom centers on the middle of the screen.
+
+  ```text
+  wheel_zoom_on_cursor    1
+  ```
+</ParamField>
+
+<ParamField body="touchpad_sensitivity" type="float" default="1.0">
+  Scales scroll speed for touchpad and mouse-wheel input. Increase to scroll faster, decrease to scroll slower.
+
+  ```text
+  touchpad_sensitivity    1.5
+  ```
+</ParamField>
+
+## Table of contents
+
+<ParamField body="flat_toc" type="0 or 1" default="0">
+  When set to `1`, the table of contents is displayed as a flat list instead of a hierarchical tree. A flat list can improve performance for very large tables of contents.
+
+  ```text
+  flat_toc    0
+  ```
+</ParamField>
+
+<ParamField body="collapsed_toc" type="0 or 1" default="0">
+  When set to `1`, all entries in the table of contents are collapsed by default when the TOC panel opens.
+
+  ```text
+  collapsed_toc    0
+  ```
+</ParamField>
+
+<ParamField body="create_table_of_contents_if_not_exists" type="0 or 1" default="1">
+  When set to `1`, Sioyek automatically generates a table of contents for documents that do not contain one. Set to `0` to disable automatic generation.
+
+  ```text
+  create_table_of_contents_if_not_exists    1
+  ```
+</ParamField>
+
+<ParamField body="max_created_toc_size" type="integer" default="5000">
+  Maximum number of entries in an automatically generated table of contents. Limits performance impact for very long documents.
+
+  ```text
+  max_created_toc_size    5000
+  ```
+</ParamField>
+
+<ParamField body="toc_jump_align_top" type="0 or 1">
+  When set to `1`, jumping to a table of contents entry aligns the target section to the top of the viewport. When set to `0`, the default alignment is used.
+
+  ```text
+  toc_jump_align_top    1
+  ```
+</ParamField>
+
+## Search
+
+<ParamField body="super_fast_search" type="0 or 1">
+  When set to `1`, Sioyek uses its own fast search index rather than the MuPDF implementation. This can significantly speed up searches in large documents.
+
+  ```text
+  super_fast_search    1
+  ```
+</ParamField>
+
+<ParamField body="case_sensitive_search" type="0 or 1" default="0">
+  When set to `1`, search queries match only text with the same letter case. When set to `0`, search is case-insensitive.
+
+  ```text
+  case_sensitive_search    0
+  ```
+</ParamField>
+
+<ParamField body="smartcase_search" type="0 or 1">
+  When set to `1`, search is case-insensitive unless the query contains at least one uppercase letter, in which case it becomes case-sensitive. Similar to Vim's `smartcase` option.
+
+  ```text
+  smartcase_search    1
+  ```
+</ParamField>
+
+<ParamField body="fuzzy_searching" type="0 or 1">
+  When set to `1`, enables fuzzy matching in search so that minor typos or character transpositions still produce results.
+
+  ```text
+  fuzzy_searching    1
+  ```
+</ParamField>
+
+<AccordionGroup>
+  <Accordion title="Search engine URLs (search_url_a through search_url_z)">
+    You can configure up to 26 external search engines, one for each letter of the alphabet. Select text in a document, then run `external_search` followed by the letter to open that search engine with the selected text as the query.
+
+    Two search URLs are set by default:
+
+    ```text
+    search_url_s    https://scholar.google.com/scholar?q=
+    search_url_g    https://www.google.com/search?q=
+    ```
+
+    Add your own by using any other letter:
+
+    ```text
+    search_url_p    https://pubmed.ncbi.nlm.nih.gov/?term=
+    search_url_w    https://en.wikipedia.org/w/index.php?search=
+    ```
+  </Accordion>
+</AccordionGroup>
+
+<ParamField body="middle_click_search_engine" type="letter" default="s">
+  Letter identifying the search engine used when you middle-click on selected text. The letter must correspond to a configured `search_url_*` entry.
+
+  ```text
+  middle_click_search_engine    s
+  ```
+</ParamField>
+
+<ParamField body="shift_middle_click_search_engine" type="letter" default="l">
+  Letter identifying the search engine used when you shift+middle-click on selected text.
+
+  ```text
+  shift_middle_click_search_engine    g
+  ```
+</ParamField>
+
+<ParamField body="highlight_middle_click" type="0 or 1">
+  When set to `1`, middle-clicking on a text selection highlights it (using the most recently used highlight type) instead of opening a search engine, provided no preview window is open.
+
+  ```text
+  highlight_middle_click    1
+  ```
+</ParamField>
+
+## Session and startup
+
+<ParamField body="should_load_tutorial_when_no_other_file" type="0 or 1" default="1">
+  When set to `1`, Sioyek opens the built-in tutorial PDF on first launch or whenever no document was previously open.
+
+  ```text
+  should_load_tutorial_when_no_other_file    1
+  ```
+</ParamField>
+
+<ParamField body="should_launch_new_window" type="0 or 1" default="0">
+  When set to `1`, opening a file from the command line or a file manager creates a new Sioyek window instead of reusing the existing one.
+
+  ```text
+  should_launch_new_window    1
+  ```
+</ParamField>
+
+<ParamField body="should_launch_new_instance" type="0 or 1" default="0" deprecated>
+  Deprecated. Use `should_launch_new_window` instead.
+</ParamField>
+
+<ParamField body="should_use_multiple_monitors" type="0 or 1" default="0">
+  When set to `1` and multiple monitors are detected, Sioyek automatically opens the helper window on the second monitor.
+
+  ```text
+  should_use_multiple_monitors    1
+  ```
+</ParamField>
+
+<ParamField body="startup_commands" type="string">
+  Semicolon-separated list of Sioyek commands to run automatically when the application starts. Use this to configure a persistent startup state, such as enabling dark mode or visual scroll.
+
+  ```text
+  startup_commands    toggle_visual_scroll;toggle_dark_mode
+  ```
+</ParamField>
+
+<ParamField body="check_for_updates_on_startup" type="0 or 1" default="0">
+  When set to `1`, Sioyek checks for a newer version on launch and shows a notification if one is available.
+
+  ```text
+  check_for_updates_on_startup    1
+  ```
+</ParamField>
+
+<ParamField body="shared_database_path" type="path">
+  Absolute path to a shared annotations database file. If not set, Sioyek stores annotations in the default local location. Point this to a synced folder (such as Dropbox or OneDrive) to keep annotations synchronized across multiple computers.
+
+  ```text
+  shared_database_path    /home/user/Dropbox/sioyek/shared.db
+  ```
+</ParamField>
+
+<ParamField body="start_with_helper_window" type="0 or 1">
+  When set to `1`, Sioyek opens with the helper window visible at startup.
+
+  ```text
+  start_with_helper_window    1
+  ```
+</ParamField>
+
+## UI behavior
+
+<ParamField body="single_click_selects_words" type="0 or 1" default="0">
+  When set to `0`, double-clicking selects a whole word and single-clicking positions the cursor. When set to `1`, a single click is sufficient to select an entire word.
+
+  ```text
+  single_click_selects_words    1
+  ```
+</ParamField>
+
+<ParamField body="multiline_menus" type="0 or 1" default="1">
+  When set to `1`, long items in list menus (such as the bookmark list) wrap across multiple lines. Setting this to `0` truncates long entries and can improve performance for very large lists.
+
+  ```text
+  multiline_menus    1
+  ```
+</ParamField>
+
+<ParamField body="show_doc_path" type="0 or 1" default="0">
+  When set to `1`, the full file path is shown in the recent documents list. When set to `0`, only the filename is shown.
+
+  ```text
+  show_doc_path    1
+  ```
+</ParamField>
+
+<ParamField body="item_list_prefix" type="string">
+  A string prepended to each item in list overlays (such as the bookmark list). Useful for visual alignment or custom styling.
+
+  ```text
+  item_list_prefix    >
+  ```
+</ParamField>
+
+<ParamField body="sort_bookmarks_by_location" type="0 or 1" default="1">
+  When set to `1`, bookmarks are sorted by their position in the document. When set to `0`, they are sorted by creation time.
+
+  ```text
+  sort_bookmarks_by_location    1
+  ```
+</ParamField>
+
+<ParamField body="should_warn_about_user_key_override" type="0 or 1" default="1">
+  When set to `1`, Sioyek prints a warning to the console when a keybinding defined in one config file is overridden by another. Set to `0` to silence these warnings.
+
+  ```text
+  should_warn_about_user_key_override    0
+  ```
+</ParamField>
+
+<ParamField body="use_legacy_keybinds" type="0 or 1" default="0">
+  When set to `1`, Sioyek uses the old keybinding parser. Only enable this for backwards compatibility with configurations written before the current parser was introduced.
+
+  ```text
+  use_legacy_keybinds    0
+  ```
+</ParamField>
+
+## Visual mark (ruler)
+
+The visual mark is a horizontal ruler that overlays the current reading line when visual scroll mode is active.
+
+<ParamField body="ruler_mode" type="0 or 1" default="1">
+  Controls how the ruler overlay is drawn. When set to `1`, both the area above and below the current line are masked, isolating a single line. When set to `0`, only the area below the line is masked.
+
+  ```text
+  ruler_mode    1
+  ```
+</ParamField>
+
+<ParamField body="ruler_padding" type="float" default="1.0">
+  Vertical padding around the highlighted line in the ruler, in points.
+
+  ```text
+  ruler_padding    1.0
+  ```
+</ParamField>
+
+<ParamField body="ruler_x_padding" type="float" default="5.0">
+  Horizontal padding at the left and right edges of the highlighted line in the ruler, in points.
+
+  ```text
+  ruler_x_padding    5.0
+  ```
+</ParamField>
+
+<ParamField body="visual_mark_next_page_fraction" type="float" default="0.75">
+  Position of the ruler on screen after it advances to the next line, as a fraction of screen height. `0.0` is the bottom; `1.0` is the top. A value of `0.75` places the ruler three-quarters of the way up the screen.
+
+  ```text
+  visual_mark_next_page_fraction    0.75
+  ```
+</ParamField>
+
+<ParamField body="visual_mark_next_page_threshold" type="float" default="0.25">
+  Determines when the page auto-advances as you move the ruler down. When the ruler reaches this fraction from the bottom of the screen, Sioyek scrolls to the next page position. `0.0` is the bottom; `1.0` is the center.
+
+  ```text
+  visual_mark_next_page_threshold    0.25
+  ```
+</ParamField>
+
+<ParamField body="force_custom_line_algorithm" type="0 or 1">
+  When set to `1`, Sioyek uses its own line-detection algorithm instead of MuPDF's, even for documents that contain text. The custom algorithm is designed for image-based PDFs. Enable this if ruler line detection is inaccurate for a particular document.
+
+  ```text
+  force_custom_line_algorithm    1
+  ```
+</ParamField>
+
+## Paper folder
+
+<ParamField body="paper_folder_path" type="path">
+  Path to a directory that Sioyek watches for new PDF files. If you add a paper to this directory while creating a portal, that paper is automatically offered as the portal destination.
+
+  ```text
+  paper_folder_path    /home/user/papers
+  ```
+</ParamField>
+
+<ParamField body="scan_path" type="path">
+  Path scanned for existing PDF files to add to Sioyek's document history.
+
+  ```text
+  scan_path    /home/user/papers
+  ```
+</ParamField>
+
+## Presentation mode
+
+<ParamField body="prerender_next_page_presentation" type="0 or 1" default="1">
+  When set to `1`, Sioyek pre-renders the next page while displaying the current one in presentation mode, preventing a blank flash when advancing.
+
+  ```text
+  prerender_next_page_presentation    1
+  ```
+</ParamField>
+
+<ParamField body="ignore_whitespace_in_presentation_mode" type="0 or 1">
+  When set to `1`, Sioyek ignores white margins when calculating the display size of a page in presentation mode, making the content fill more of the screen.
+
+  ```text
+  ignore_whitespace_in_presentation_mode    1
+  ```
+</ParamField>
+
+## SyncTeX
+
+<ParamField body="inverse_search_command" type="string">
+  Shell command executed when performing an inverse SyncTeX search (clicking in the PDF to jump to the source). Use `%1` for the source file path and `%2` for the line number.
+
+  ```text
+  inverse_search_command    code -r -g %1:%2
+  ```
+</ParamField>
+
+<ParamField body="synctex_highlight_timeout" type="integer">
+  Duration in milliseconds for which the SyncTeX forward-search highlight remains visible after a jump. After this time elapses, the highlight fades.
+
+  ```text
+  synctex_highlight_timeout    3000
+  ```
+</ParamField>
+
+<ParamField body="use_ruler_to_highlight_synctex_line" type="0 or 1">
+  When set to `1`, the ruler overlay is used to highlight the line identified by a SyncTeX forward search instead of the standard highlight color.
+
+  ```text
+  use_ruler_to_highlight_synctex_line    1
+  ```
+</ParamField>
+
+## Mouse click commands
+
+You can bind any built-in or user-defined Sioyek command to modifier+click and modifier+right-click combinations.
+
+<ParamField body="shift_click_command" type="string">
+  Command executed when you shift+left-click in the document.
+
+  ```text
+  shift_click_command    overview_under_cursor
+  ```
+</ParamField>
+
+<ParamField body="control_click_command" type="string">
+  Command executed when you ctrl+left-click in the document.
+
+  ```text
+  control_click_command    smart_jump_under_cursor
+  ```
+</ParamField>
+
+<ParamField body="alt_click_command" type="string">
+  Command executed when you alt+left-click in the document.
+
+  ```text
+  alt_click_command    some_command
+  ```
+</ParamField>
+
+<ParamField body="shift_right_click_command" type="string">
+  Command executed when you shift+right-click in the document.
+
+  ```text
+  shift_right_click_command    some_command
+  ```
+</ParamField>
+
+<ParamField body="control_right_click_command" type="string">
+  Command executed when you ctrl+right-click in the document.
+
+  ```text
+  control_right_click_command    some_command
+  ```
+</ParamField>
+
+<ParamField body="alt_right_click_command" type="string">
+  Command executed when you alt+right-click in the document.
+
+  ```text
+  alt_right_click_command    some_command
+  ```
+</ParamField>

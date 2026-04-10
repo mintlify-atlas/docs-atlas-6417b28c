@@ -1,0 +1,220 @@
+---
+title: "Configure Sioyek with prefs_user.config"
+description: "How to customize Sioyek's appearance and behavior through prefs_user.config, covering colors, UI, window layout, mouse behavior, and startup settings."
+---
+
+Sioyek reads preferences from two files: `prefs.config` (the read-only defaults) and `prefs_user.config` (your personal overrides). Any setting you add to `prefs_user.config` takes precedence over the default. You never need to touch `prefs.config` directly.
+
+## Opening the user preferences file
+
+Open the command palette with `:`, type `prefs_user`, and press Enter. Sioyek opens `prefs_user.config` in your default text editor. After saving, restart Sioyek to apply the changes.
+
+## Colors and appearance
+
+Control the colors Sioyek uses for the background, highlights, and UI elements.
+
+```bash
+# App background color (default: near-white)
+background_color  0.97 0.97 0.97
+
+# Background color in dark mode
+dark_mode_background_color  0.0 0.0 0.0
+
+# Dim whites in dark mode (range: 0.0–1.0, default: 0.8)
+dark_mode_contrast  0.8
+
+# Background color when toggle_custom_color is active
+custom_background_color  0.180 0.204 0.251
+
+# Text color when toggle_custom_color is active
+custom_text_color  0.847 0.871 0.914
+
+# Color of mouse-selected text
+text_highlight_color  1.0 1.0 0.0
+
+# Color of search match highlights
+search_highlight_color  0.0 1.0 0.0
+
+# Color of PDF link highlights (visible after toggle_highlight)
+link_highlight_color  0.0 0.0 1.0
+```
+
+Colors are specified as three floating-point values for red, green, and blue, each in the range `0.0`–`1.0`.
+
+<Tip>
+  Use `toggle_custom_color` (bindable in `keys_user.config`) to switch between the default colors and your `custom_background_color`/`custom_text_color` pair — useful for a custom dark theme without inverting the entire document.
+</Tip>
+
+## Window and display
+
+<AccordionGroup>
+  <Accordion title="Font and status bar">
+    ```bash
+    # Font used for all UI text
+    ui_font  Some Font Name
+
+    # UI font size in points
+    font_size  20
+
+    # Status bar background, text color, and font size
+    status_bar_color  0 0 0
+    status_bar_text_color  1 1 1
+    status_bar_font_size  20
+    ```
+  </Accordion>
+  <Accordion title="Window sizing and positioning">
+    ```bash
+    # Size and position when no helper window is open
+    single_main_window_size  800 600
+    single_main_window_move  100 100
+
+    # Size and position of each window when helper window is open
+    main_window_size   800 600
+    main_window_move   100 100
+    helper_window_size 800 600
+    helper_window_move 100 100
+    ```
+
+    You can copy the current window geometry to the clipboard using the `copy_window_size_config` command, then paste it directly into `prefs_user.config`.
+  </Accordion>
+  <Accordion title="Multi-monitor and new window">
+    ```bash
+    # Auto-launch helper window on a second monitor if one is detected
+    should_use_multiple_monitors  0
+
+    # Open a new Sioyek window each time a file is opened
+    should_launch_new_window  0
+    ```
+  </Accordion>
+  <Accordion title="Page separator">
+    ```bash
+    # Width of the line drawn between pages (pixels)
+    page_separator_width  2
+
+    # Color of the page separator line
+    page_separator_color  0.9 0.9 0.9
+    ```
+  </Accordion>
+</AccordionGroup>
+
+## Navigation behavior
+
+```bash
+# Multiplier applied on each zoom_in / zoom_out step
+zoom_inc_factor  1.2
+
+# Inches moved per move_up / move_down command
+vertical_move_amount  1.0
+
+# Inches moved per move_left / move_right command
+horizontal_move_amount  1.0
+
+# Fraction of screen height moved by screen_down / screen_up (default: 0.5)
+move_screen_ratio  0.5
+
+# Ratio of screen width used by fit_to_page_width_ratio command
+fit_to_page_width_ratio  0.75
+
+# Zoom toward the mouse cursor instead of the screen center
+wheel_zoom_on_cursor  0
+
+# Touchpad and scroll wheel sensitivity multiplier
+touchpad_sensitivity  1.0
+```
+
+## Table of contents
+
+```bash
+# Show TOC as a flat list instead of a hierarchical tree
+flat_toc  0
+
+# Collapse all TOC entries when the TOC panel opens
+collapsed_toc  0
+
+# Auto-generate a TOC if the PDF does not include one
+create_table_of_contents_if_not_exists  1
+
+# Maximum number of entries in an auto-generated TOC
+max_created_toc_size  5000
+```
+
+<Note>
+  Auto-generated tables of contents are built from the document's text structure. Very large documents may produce slow TOC generation; lower `max_created_toc_size` if needed.
+</Note>
+
+## Startup and session
+
+<Tabs>
+  <Tab title="Startup commands">
+    Run any sequence of Sioyek commands automatically when the application launches. Commands are separated by semicolons.
+
+    ```bash
+    startup_commands  toggle_visual_scroll;toggle_dark_mode
+    ```
+
+    This replaces the deprecated `default_dark_mode` setting. Use `startup_commands` for any mode you want active from the start.
+  </Tab>
+  <Tab title="Shared database">
+    Store annotations in a file you sync across machines (for example, via Dropbox or Syncthing):
+
+    ```bash
+    shared_database_path  /path/to/synced/folder/shared.db
+    ```
+
+    All computers pointing at the same `shared.db` file will share bookmarks and highlights.
+  </Tab>
+  <Tab title="Other startup options">
+    ```bash
+    # Show the tutorial PDF when no other file has been opened before
+    should_load_tutorial_when_no_other_file  1
+
+    # Check for a new Sioyek version at launch (shows a notification)
+    check_for_updates_on_startup  0
+    ```
+  </Tab>
+</Tabs>
+
+<Warning>
+  `default_dark_mode` is deprecated. Add `toggle_dark_mode` to `startup_commands` instead.
+</Warning>
+
+## Search
+
+```bash
+# Use a fast internal index for search (recommended)
+super_fast_search  1
+
+# Make search case-sensitive
+case_sensitive_search  0
+
+# Search engine URLs — the letter suffix maps to the external_search command
+search_url_s  https://scholar.google.com/scholar?q=
+search_url_g  https://www.google.com/search?q=
+
+# Which search_url_* to open on middle-click
+middle_click_search_engine  s
+
+# Which search_url_* to open on Shift+middle-click
+shift_middle_click_search_engine  l
+```
+
+You can define as many `search_url_*` entries as you like, using any letter from `a` to `z` as the suffix.
+
+## UI interaction
+
+```bash
+# Single click selects individual characters; double click selects whole words
+single_click_selects_words  0
+
+# Wrap long menu items onto multiple lines instead of truncating
+multiline_menus  1
+
+# Show the full document path in the recent documents list
+show_doc_path  0
+
+# Prefix character prepended to items in bookmark/highlight lists
+item_list_prefix  >
+
+# Sort bookmarks by location in the document (vs. creation time)
+sort_bookmarks_by_location  1
+```

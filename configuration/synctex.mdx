@@ -1,0 +1,107 @@
+---
+title: "SyncTeX: bidirectional LaTeX source linking"
+description: "How to use Sioyek's SyncTeX integration for forward search from a LaTeX editor to Sioyek and inverse search from Sioyek back to the editor."
+---
+
+SyncTeX is a protocol that embeds positional data into a compiled PDF, creating a two-way link between the PDF output and the original LaTeX source. Sioyek uses this data to let you jump from a line in your editor to the matching position in the PDF (forward search) and from a position in the PDF back to the corresponding source line (inverse search).
+
+## Prerequisites
+
+<Note>
+  The PDF must be compiled with SyncTeX enabled. Pass `-synctex=1` to your LaTeX compiler:
+
+  ```bash
+  pdflatex -synctex=1 main.tex
+  ```
+
+  This produces a `main.synctex.gz` file alongside the PDF. Sioyek reads this file to resolve positions.
+</Note>
+
+## Keybindings
+
+| Key | Action |
+|-----|--------|
+| `F4` | Toggle SyncTeX mode on or off |
+| Right-click (in SyncTeX mode) | Open the editor at the LaTeX line under the cursor |
+| `synctex_under_cursor` | Perform SyncTeX search at the current cursor position (bindable) |
+| `synctex_under_ruler` | Perform SyncTeX search at the visual ruler position (bindable) |
+
+You can bind `synctex_under_cursor` and `synctex_under_ruler` in `keys_user.config` like any other command:
+
+```bash
+synctex_under_cursor  <A-s>
+```
+
+## Configuring inverse search
+
+Inverse search opens your editor at the LaTeX source line when you right-click in SyncTeX mode. Add the `inverse_search_command` setting to `prefs_user.config` with the command that launches your editor.
+
+`%1` expands to the LaTeX source file path and `%2` expands to the line number.
+
+<Tabs>
+  <Tab title="VS Code">
+    ```bash
+    inverse_search_command  "code" -r -g %1:%2
+    ```
+
+    The `-r` flag reuses an existing VS Code window instead of opening a new one.
+  </Tab>
+  <Tab title="Neovim">
+    ```bash
+    inverse_search_command  nvim --headless -c "VimtexInverseSearch %2 '%1'"
+    ```
+
+    Requires the [VimTeX](https://github.com/lervag/vimtex) plugin.
+  </Tab>
+  <Tab title="Emacs">
+    ```bash
+    inverse_search_command  emacsclient --no-wait +%2 %1
+    ```
+
+    Requires an Emacs server running (`M-x server-start`).
+  </Tab>
+  <Tab title="Windows (VS Code)">
+    ```bash
+    inverse_search_command  "C:\path\to\vscode\Code.exe" -r -g %1:%2
+    ```
+
+    Use the full path to `Code.exe` if `code` is not on your `PATH`.
+  </Tab>
+</Tabs>
+
+## Additional configuration
+
+```bash
+# Color of the highlight shown at the SyncTeX target position
+synctex_highlight_color  1.0 0.0 1.0
+
+# How long the highlight stays visible (in milliseconds)
+synctex_highlight_timeout  500
+
+# Use the visual ruler to indicate the SyncTeX line instead of a box highlight
+use_ruler_to_highlight_synctex_line  0
+
+# Fix for inverse search when using VimTeX inside WSL
+vimtex_wsl_fix  0
+```
+
+## How forward and inverse search work
+
+<Steps>
+  <Step title="Forward search (editor → PDF)">
+    Trigger forward search from your editor. Most LaTeX plugins (VimTeX, LaTeX Workshop for VS Code, AUCTeX) support this natively and will call Sioyek with the `--forward-search` flag pointing to the source file and line number.
+  </Step>
+  <Step title="Sioyek highlights the target">
+    Sioyek reads the SyncTeX data, scrolls to the matching page position, and briefly highlights the target area using `synctex_highlight_color`.
+  </Step>
+  <Step title="Enable SyncTeX mode for inverse search">
+    Press `F4` to toggle SyncTeX mode. A visual indicator shows that the mode is active.
+  </Step>
+  <Step title="Inverse search (PDF → editor)">
+    Right-click on any text in the PDF. Sioyek resolves the position using the SyncTeX data and runs your `inverse_search_command`, opening your editor at the corresponding LaTeX line.
+  </Step>
+</Steps>
+
+<Warning>
+  If the `.synctex.gz` file is missing or out of date (for example, the PDF was compiled without `-synctex=1` or from a different source tree), SyncTeX searches will silently fail or produce incorrect results. Recompile with `-synctex=1` and make sure the source files have not moved.
+</Warning>

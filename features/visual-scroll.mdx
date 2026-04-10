@@ -1,0 +1,51 @@
+---
+title: "Visual scroll mode and reading ruler in Sioyek PDF viewer"
+description: "Line-by-line reading with a ruler that highlights the current line. Integrates with smart jump to preview referenced figures inline."
+---
+
+Visual scroll mode adds a reading ruler to the document — a horizontal band that highlights the line you are currently on, masking the rest of the page. This helps you track your position in dense academic text and prevents your eye from jumping to adjacent lines. The ruler also integrates with Sioyek's reference navigation, letting you preview or jump to figures and citations directly from the highlighted line.
+
+## Enabling visual scroll mode
+
+Press `F7` to toggle visual scroll mode on or off. When active, the mouse scroll wheel moves the ruler line by line instead of scrolling the page.
+
+## Moving the ruler
+
+| Key | Action |
+|-----|--------|
+| `j` or `Down arrow` | Move the ruler down one line |
+| `k` or `Up arrow` | Move the ruler up one line |
+| Right-click | Set the ruler at the clicked position |
+
+When the ruler reaches the bottom fraction of the screen (controlled by `visual_mark_next_page_threshold`), the page advances automatically and the ruler repositions near the top.
+
+## Navigating references from the ruler
+
+When the ruler is highlighting a line that contains a reference — such as "see Figure 3.2" or a citation — you can interact with that reference without moving your eyes:
+
+| Key | Action |
+|-----|--------|
+| `l` | Open an inline overview popup showing the referenced figure or section |
+| `Ctrl+]` | Jump directly to the referenced location |
+| `]` | Create a portal from your current position to the referenced location |
+
+<Tip>
+Using `l` keeps you in place while the overview popup appears alongside your current line. This is useful for quickly checking a figure and then continuing reading without any navigation history change.
+</Tip>
+
+## Configuration
+
+Add these options to `prefs_user.config` to adjust ruler behavior:
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `ruler_mode 1` | `1` | Set to `1` to mask both above and below the current line. Set to `0` to mask only below the line (a simpler underline style). |
+| `ruler_padding 1.0` | `1.0` | Vertical padding around the highlighted line in points. |
+| `ruler_x_padding 5.0` | `5.0` | Horizontal padding on either side of the highlighted line. |
+| `visual_mark_next_page_fraction 0.75` | `0.75` | Where on screen the ruler appears after the page advances automatically (0 = top, 1 = bottom). |
+| `visual_mark_next_page_threshold 0.25` | `0.25` | When the ruler reaches this fraction from the bottom, the page advances. |
+| `force_custom_line_algorithm 0` | `0` | Set to `1` to use Sioyek's custom line-detection algorithm even for text-based documents (by default it is only used for image-based documents). |
+
+<Note>
+Sioyek uses MuPDF's line detection for text documents by default, which is accurate for most papers. Enable `force_custom_line_algorithm` if the ruler snaps to incorrect line positions in a particular document.
+</Note>

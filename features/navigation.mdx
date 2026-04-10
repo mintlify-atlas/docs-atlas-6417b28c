@@ -1,0 +1,113 @@
+---
+title: "Navigating and controlling PDF documents in Sioyek"
+description: "Move through documents with precision using page jumps, zoom, history navigation, table of contents, quick open, and smart jump for references."
+---
+
+Sioyek provides a keyboard-driven navigation system designed for academic reading. You can jump directly to any page, move through chapters, retrace your reading history, and quickly switch between documents — all without leaving the keyboard.
+
+## Page movement
+
+Use these keys to move through a document:
+
+| Key | Action |
+|-----|--------|
+| `gg` | Go to the beginning of the document |
+| `150gg` | Go to page 150 (prefix any number before `gg`) |
+| `G` or `End` | Go to the end of the document |
+| `Home` | Open a prompt to jump to a specific page number |
+| `Space` or `PageDown` | Scroll down one screen |
+| `Shift+Space` or `PageUp` | Scroll up one screen |
+| `Ctrl+PageDown` | Go to the next page |
+| `Ctrl+PageUp` | Go to the previous page |
+| `gc` | Jump to the next chapter |
+| `gC` | Jump to the previous chapter |
+
+<Tip>
+Screen movement (`Space`) advances by half a screen by default, so you always retain context from the previous view. You can adjust this ratio with the `move_screen_ratio` preference.
+</Tip>
+
+## Horizontal position
+
+For wide or two-column documents, you can control horizontal alignment:
+
+| Key | Action |
+|-----|--------|
+| `^` | Go to the left side of the page (ignoring margins) |
+| `$` | Go to the right side of the page (ignoring margins) |
+| `zz` | Go to the top-right corner — useful for starting the right column in two-column papers |
+
+## Zoom and fit
+
+| Key | Action |
+|-----|--------|
+| `+` | Zoom in |
+| `-` | Zoom out |
+| `=` | Fit to page width |
+| `F9` | Fit to page width |
+| `F10` | Fit to page width, ignoring page margins (smart fit) |
+| `r` | Rotate clockwise |
+| `R` | Rotate counterclockwise |
+
+## Reading history
+
+Sioyek tracks your viewing history so you can retrace your steps after following a reference or jumping to a different section:
+
+| Key | Action |
+|-----|--------|
+| `Backspace` or `Ctrl+Left` | Go back to the previous history point |
+| `Shift+Backspace` or `Ctrl+Right` | Go forward to the next history point |
+
+## Table of contents
+
+Press `t` to open the table of contents. You can search within the TOC and jump directly to any section. The TOC is displayed as a hierarchical tree by default; set `flat_toc 1` in `prefs_user.config` to use a flat list instead.
+
+<Note>
+If a document does not have a built-in table of contents, Sioyek automatically generates one. You can disable this with `create_table_of_contents_if_not_exists 0`.
+</Note>
+
+## Opening documents
+
+<AccordionGroup>
+  <Accordion title="Open a new document">
+    Press `o` to open a file dialog and select any PDF.
+  </Accordion>
+  <Accordion title="Browse previously opened documents">
+    Press `O` to open a searchable list of every document you have previously opened in Sioyek. Type to filter by name and press `Enter` to open.
+  </Accordion>
+  <Accordion title="Open an embedded file browser">
+    Press `Ctrl+o` to open an embedded file browser inside Sioyek. Press `Ctrl+O` (uppercase) to open the same browser rooted at the directory of the currently open file — useful for navigating a folder of related papers.
+  </Accordion>
+</AccordionGroup>
+
+## Smart jump
+
+Smart jump lets you navigate to referenced locations in a document even when the PDF does not contain clickable links.
+
+<Steps>
+  <Step title="Identify a reference">
+    Find a reference in the text, such as "Figure 2.1", "Table 3", or a bibliography citation like "[Smith 2020]".
+  </Step>
+  <Step title="Right-click the reference">
+    Right-click directly on the reference text. Sioyek will jump to the referenced figure, table, or bibliography entry.
+  </Step>
+  <Step title="Use keyboard smart jump">
+    Press `F` to activate smart jump from the keyboard. Sioyek will display labels next to all visible references; type the label letters to jump to that reference.
+  </Step>
+</Steps>
+
+You can also interact with bibliography items using the mouse:
+
+- **Middle-click** a bibliography item to search for it on Google Scholar
+- **Shift+middle-click** to search for it on libgen
+
+<Tip>
+Press `f` (lowercase) to navigate PDF links using the keyboard — Sioyek labels every visible link so you can jump to any of them without using the mouse.
+</Tip>
+
+## Window management
+
+| Key | Action |
+|-----|--------|
+| `Ctrl+t` | Open a new Sioyek window |
+| `Ctrl+w` | Close the current window |
+| `F11` | Toggle fullscreen |

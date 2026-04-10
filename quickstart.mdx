@@ -1,80 +1,153 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+title: "Get started with Sioyek"
+description: "Essential keybindings and first steps to be productive in Sioyek: opening files, navigation, search, table of contents, marks, bookmarks, and highlights."
 ---
 
-## Get started in three steps
+Sioyek is keyboard-driven. You do not need to memorize every command to be productive — a small set of bindings covers most of what you will do in a reading session. This page walks you through opening a file and the core commands, then provides a complete reference table you can return to as you learn more.
 
-Get your documentation site running locally and make your first customization.
+<Steps>
+  <Step title="Open a document">
+    Press `o` to open a file dialog and choose a PDF. If you have opened documents before, press `O` to pick from a searchable list of previously opened files. You can also press `Ctrl+o` to use Sioyek's embedded file dialog without leaving the application.
 
-### Step 1: Set up your local environment
+    <Tip>
+      On first launch, Sioyek opens a tutorial PDF automatically. Work through it to get a guided introduction to all major features.
+    </Tip>
+  </Step>
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
+  <Step title="Navigate the document">
+    Scroll down one screen with `Space` or `PageDown`. Scroll up with `Shift+Space` or `PageUp`. Jump to the beginning with `gg` and to the end with `G`.
 
-### Step 2: Deploy your changes
+    Zoom in with `+` and out with `-`. Press `=` to fit the page width to the window.
 
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+    To go back to where you were after jumping around, press `Backspace` to step through your navigation history.
+  </Step>
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+  <Step title="Search the text">
+    Press `/` or `Ctrl+F` to open a search prompt and type your query. Press `n` to go to the next result and `N` to go to the previous result.
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+    To search only within the current chapter, use `c/` instead of `/`.
+  </Step>
 
-### Step 3: Go live
+  <Step title="Use the table of contents">
+    Press `t` to open the table of contents. Type to filter entries, then press `Enter` to jump to a section. This works even for documents that do not have a built-in table of contents — Sioyek generates one automatically from the document structure.
+  </Step>
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+  <Step title="Use smart jump">
+    When you see a reference to a figure, table, or bibliography entry in the text, press `F` to activate smart jump with the keyboard. Sioyek will jump to the referenced location even if the PDF has no clickable links. Right-click on a reference to open a quick overview without leaving your current page.
+  </Step>
 
-## Next steps
+  <Step title="Set marks to save your place">
+    Press `m` followed by a letter (for example `ma`) to mark your current position. Press `` ` `` followed by the same letter to return to it. Lowercase marks are local to the current document; uppercase marks are global across all documents.
 
-Now that you have your docs running, explore these key features:
+    Marks are ideal when you need to jump away temporarily — to check a definition or figure — and want a quick way back.
+  </Step>
 
-<CardGroup cols={2}>
+  <Step title="Add bookmarks and highlights">
+    Press `b` to add a bookmark at the current location. You will be prompted to give it a name. Press `gb` to browse bookmarks in the current document or `gB` to browse across all documents.
 
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
+    To highlight text, select it with the mouse, then press `h` followed by a letter (`a`–`z`) to choose the highlight color. Press `gh` to browse all highlights in the current document.
+  </Step>
+</Steps>
 
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
+## Essential key reference
 
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
+### Opening files
 
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
+| Key | Action |
+|---|---|
+| `o` | Open file dialog |
+| `O` | Open previously opened documents |
+| `Ctrl+o` | Open embedded file dialog |
 
-</CardGroup>
+### Navigation
+
+| Key | Action |
+|---|---|
+| `Space` / `PageDown` | Scroll down one screen |
+| `Shift+Space` / `PageUp` | Scroll up one screen |
+| `gg` | Go to beginning of document |
+| `G` / `End` | Go to end of document |
+| `Backspace` | Go back in navigation history |
+| `t` | Open table of contents |
+| `gc` / `gC` | Go to next / previous chapter |
+
+### Zoom and view
+
+| Key | Action |
+|---|---|
+| `+` | Zoom in |
+| `-` | Zoom out |
+| `=` | Fit page width to window |
+| `r` / `R` | Rotate clockwise / counterclockwise |
+| `F8` | Toggle dark mode |
+| `F5` | Toggle presentation mode |
+| `F7` | Toggle visual scroll mode |
+
+### Search
+
+| Key | Action |
+|---|---|
+| `/` or `Ctrl+F` | Search document |
+| `c/` or `c` then `Ctrl+F` | Search current chapter only |
+| `n` | Next search result |
+| `N` | Previous search result |
+
+### Marks
+
+| Key | Action |
+|---|---|
+| `m` + letter | Set mark at current position |
+| `` ` `` + letter | Go to mark |
+
+Lowercase marks (`a`–`z`) are local to the current document. Uppercase marks (`A`–`Z`) are global.
+
+### Bookmarks
+
+| Key | Action |
+|---|---|
+| `b` | Add bookmark at current location |
+| `gb` | Browse bookmarks in current document |
+| `gB` | Browse bookmarks across all documents |
+
+### Highlights
+
+| Key | Action |
+|---|---|
+| `h` + letter | Highlight selected text with color `a`–`z` |
+| `gh` | Browse highlights in current document |
+| `gH` | Browse highlights across all documents |
+
+### Smart jump and links
+
+| Key | Action |
+|---|---|
+| `F` | Smart jump using keyboard |
+| `f` | Open a PDF link using keyboard |
+| `v` | Select text using keyboard |
+
+### Portals
+
+| Key | Action |
+|---|---|
+| `p` | Create or confirm portal |
+| `Tab` | Go to nearest portal destination |
+| `gp` | Go to portal with closest source |
+
+### Visual scroll ruler
+
+| Key | Action |
+|---|---|
+| `F7` | Toggle visual scroll mode |
+| `j` (with visual mark active) | Move ruler down one line |
+| `k` (with visual mark active) | Move ruler up one line |
+
+### Misc
+
+| Key | Action |
+|---|---|
+| `:` | Open command palette |
+| `q` | Quit Sioyek |
 
 <Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
+  All bindings shown here are the defaults from `keys.config`. To override any binding, add it to `keys_user.config`. Run the `keys_user` command from the Sioyek command palette (`:`) to open that file directly.
 </Note>

@@ -1,0 +1,96 @@
+---
+title: "Sioyek annotation command reference and keybindings"
+description: "Complete reference for all Sioyek annotation commands — highlights, bookmarks, marks, and search with default keybindings and usage notes."
+---
+
+Sioyek stores all annotations — highlights, bookmarks, and marks — in a local SQLite database, keeping your notes separate from the PDF file itself. The commands below cover every annotation operation, including search, text selection, and annotation import and export. Commands marked **unbound** require a keybinding in `keys_user.config`.
+
+## Highlights
+
+| Command | Default key | Description |
+|---------|-------------|-------------|
+| `add_highlight` | `h` | Highlight the selected text. After pressing `h`, type a letter (`a`–`z`) to assign a highlight type (color). |
+| `add_highlight_with_current_type` | unbound | Highlight the selected text using the type set by `set_select_highlight_type`. |
+| `delete_highlight` | `dh` | Delete the last highlight you clicked on. |
+| `delete_highlight_under_cursor` | unbound | Delete the highlight under the mouse cursor. |
+| `goto_highlight` | `gh` | Open the highlight list for the current document. |
+| `goto_highlight_g` | `gH` | Open the highlight list across all documents. |
+| `goto_next_highlight` | `gnh` | Jump to the next highlight in the current document. |
+| `goto_prev_highlight` | `gNh` | Jump to the previous highlight in the current document. |
+| `goto_next_highlight_of_type` | unbound | Jump to the next highlight of the type set by `set_select_highlight_type`. |
+| `goto_prev_highlight_of_type` | unbound | Jump to the previous highlight of the type set by `set_select_highlight_type`. |
+| `set_select_highlight_type` | unbound | Set the active highlight type used by `add_highlight_with_current_type` and select highlight mode. |
+| `toggle_select_highlight` | unbound | Toggle select highlight mode. When enabled, any text you select with the mouse is automatically highlighted using the active type. |
+
+<Note>
+Sioyek supports 26 highlight types, one per letter `a`–`z`. Each type maps to a configurable color in `prefs_user.config` using settings like `highlight_color_a` and `highlight_color_b`. The default type is `a`.
+</Note>
+
+## Bookmarks
+
+| Command | Default key | Description |
+|---------|-------------|-------------|
+| `add_bookmark` | `b` | Add a named bookmark at the current location. A text prompt opens so you can enter the bookmark label. |
+| `add_freetext_bookmark` | unbound | Add a free-text bookmark that renders its label as visible text overlaid on the document. |
+| `delete_bookmark` | `db` | Delete the bookmark closest to the current location. |
+| `goto_bookmark` | `gb` | Open the bookmark list for the current document. |
+| `goto_bookmark_g` | `gB` | Open the bookmark list across all documents. |
+| `edit_selected_bookmark` | unbound | Edit the text of the bookmark you last clicked on. |
+| `sort_bookmarks_by_location` | unbound | Re-sort the bookmark list by document location rather than creation time. |
+
+## Marks
+
+| Command | Default key | Description |
+|---------|-------------|-------------|
+| `set_mark` | `m` | Mark the current location with a letter. Press `m` then type a letter (e.g., `mm` to set mark `m`). |
+| `goto_mark` | `` ` `` | Jump to a previously set mark. Press `` ` `` then type the mark's letter (e.g., `` `m `` to go to mark `m`). |
+
+<Tip>
+Marks are single-letter quick-return points, similar to Vim marks. Use lowercase letters (`a`–`z`) for per-document marks and uppercase (`A`–`Z`) for global marks that work across documents.
+</Tip>
+
+## Search
+
+| Command | Default key | Description |
+|---------|-------------|-------------|
+| `search` | `/`, `Ctrl+f` | Search the document for a text string. You can restrict the range using a page prefix, e.g., `/<110,135>keyword`. |
+| `chapter_search` | `c/`, `c` then `Ctrl+F` | Search within the current chapter only. The page range is pre-filled automatically. |
+| `regex_search` | unbound | Search the document using a regular expression. |
+| `next_item` | `n` | Jump to the next search result. Prefix with a number to skip ahead (e.g., `15n` moves 15 results forward). |
+| `previous_item` | `N` | Jump to the previous search result. |
+| `select_current_search_match` | unbound | Select the text of the current search match. |
+
+## Copy and selection
+
+| Command | Default key | Description |
+|---------|-------------|-------------|
+| `copy` | `Ctrl+c` | Copy the selected text to the clipboard. |
+| `keyboard_select` | `v` | Select text using keyboard labels. Each visible word is labelled; enter the labels for the start and end of your selection separated by a space. |
+| `copy_link` | unbound | Copy the URL of the PDF link you last clicked on. |
+
+## Annotation export
+
+| Command | Default key | Description |
+|---------|-------------|-------------|
+| `embed_annotations` | unbound | Export a new PDF with all Sioyek annotations embedded so they are visible in other PDF readers. |
+| `export` | unbound | Export all Sioyek data (highlights, bookmarks, marks) to a JSON file. |
+| `import` | unbound | Import Sioyek data from a previously exported JSON file. |
+| `get_annotations_json` | unbound | Return the annotations for the current document as a JSON string — primarily useful for extensions. |
+| `load_annotations_file` | unbound | Load annotations from a file, adding them to the current document. |
+| `write_annotations_file` | unbound | Write the current document's annotations to a file. |
+
+<AccordionGroup>
+  <Accordion title="Highlight type colors">
+    Configure the color for each highlight type in `prefs_user.config`. Colors are specified as space-separated RGB values in the 0–1 range:
+
+    ```text
+    highlight_color_a   1 1 0
+    highlight_color_b   0 1 1
+    ```
+
+    You can also configure whether annotation colors are adjusted automatically in dark mode using `adjust_annotation_colors_for_dark_mode`.
+  </Accordion>
+  <Accordion title="Embedding annotations for sharing">
+    By default, Sioyek stores annotations separately from the PDF file. To share an annotated document with someone using a different PDF reader, run `embed_annotations`. Sioyek writes a new PDF file that contains the highlights and bookmarks as native PDF annotations visible in any reader.
+  </Accordion>
+</AccordionGroup>

@@ -1,0 +1,126 @@
+---
+title: "Sioyek navigation command reference and keybindings"
+description: "Complete reference for all Sioyek navigation commands — document movement, zoom, history, window management, and file operations with default keybindings."
+---
+
+Sioyek's navigation commands cover everything from basic scrolling to smart cross-reference jumping. The tables below list every navigation command with its default keybinding. Commands marked **unbound** have no default key and must be bound in `keys_user.config` before use.
+
+## Document movement
+
+| Command | Default key | Description |
+|---------|-------------|-------------|
+| `goto_beginning` | `gg`, `Ctrl+Home` | Go to the beginning of the document. Prefix with a number to jump to that page (e.g., `150gg`). |
+| `goto_end` | `End`, `G` | Go to the end of the document. |
+| `screen_down` | `Space`, `PageDown` | Move down one screen width. Prefix with a number to move that many screens. |
+| `screen_up` | `Shift+Space`, `PageUp` | Move up one screen width. Prefix with a number to move that many screens. |
+| `next_page` | `Ctrl+PageDown` | Advance exactly one page width forward. |
+| `previous_page` | `Ctrl+PageUp` | Advance exactly one page width backward. |
+| `move_down` | unbound | Scroll the document down by a small increment. |
+| `move_up` | unbound | Scroll the document up by a small increment. |
+| `move_left` | `Right` | Scroll the document left. |
+| `move_right` | `Left` | Scroll the document right. |
+| `goto_left` | unbound | Go to the left edge of the current page. |
+| `goto_right` | unbound | Go to the right edge of the current page. |
+| `goto_left_smart` | `^` | Go to the left side of the current page, ignoring white margins. |
+| `goto_right_smart` | `$` | Go to the right side of the current page, ignoring white margins. |
+| `goto_top_of_page` | unbound | Go to the top of the current page. |
+| `goto_bottom_of_page` | unbound | Go to the bottom of the current page. |
+
+<Tip>
+Pressing `zz` is a compound binding for `goto_top_of_page;goto_right_smart` — it jumps to the top-right corner of the page, which is the natural starting point for the right column in two-column papers.
+</Tip>
+
+## Chapter navigation
+
+| Command | Default key | Description |
+|---------|-------------|-------------|
+| `next_chapter` | `gc` | Jump to the next chapter in the current document. |
+| `prev_chapter` | `gC` | Jump to the previous chapter in the current document. |
+
+## Go to specific location
+
+| Command | Default key | Description |
+|---------|-------------|-------------|
+| `goto_page_with_page_number` | `Home` | Open a prompt and jump to the entered page number. |
+| `goto_page_with_label` | unbound | Jump to a page by its printed label (e.g., roman numeral front-matter pages). |
+| `goto_toc` | `t` | Open the table of contents. |
+
+<Note>
+If a document does not contain a built-in table of contents, Sioyek generates one automatically. You can disable this behavior with `create_table_of_contents_if_not_exists 0` in `prefs_user.config`.
+</Note>
+
+## History
+
+| Command | Default key | Description |
+|---------|-------------|-------------|
+| `prev_state` | `Backspace`, `Ctrl+Left` | Go back to the previous location in viewing history. |
+| `next_state` | `Shift+Backspace`, `Ctrl+Right` | Go forward to the next location in viewing history. |
+
+## Zoom
+
+| Command | Default key | Description |
+|---------|-------------|-------------|
+| `zoom_in` | `+` | Increase the zoom level. |
+| `zoom_out` | `-` | Decrease the zoom level. |
+| `fit_to_page_width` | `=`, `F9` | Fit the current page to the window width. |
+| `fit_to_page_width_smart` | `F10` | Fit the current page to the window width, ignoring white margins. |
+| `fit_to_page_height` | unbound | Fit the current page to the window height. |
+| `fit_to_page_height_smart` | unbound | Fit the current page to the window height, ignoring white margins. |
+| `fit_to_page_width_ratio` | unbound | Fit to a configurable fraction of the window width set by `fit_to_page_width_ratio` in `prefs_user.config`. |
+
+## Rotation
+
+| Command | Default key | Description |
+|---------|-------------|-------------|
+| `rotate_clockwise` | `r` | Rotate the document 90° clockwise. |
+| `rotate_counterclockwise` | `R` | Rotate the document 90° counterclockwise. |
+
+## File operations
+
+| Command | Default key | Description |
+|---------|-------------|-------------|
+| `open_document` | `o` | Open a system file dialog to select a PDF. |
+| `open_document_embedded` | `Ctrl+o` | Open an embedded file browser inside Sioyek. |
+| `open_document_embedded_from_current_path` | `Ctrl+O` | Open an embedded file browser rooted at the directory of the currently open file. |
+| `open_prev_doc` | `O` | Open a searchable list of all previously opened documents. |
+| `open_last_document` | unbound | Reopen the document that was open before the current one — useful for toggling between two files. |
+
+## Window management
+
+| Command | Default key | Description |
+|---------|-------------|-------------|
+| `new_window` | `Ctrl+t` | Open a new Sioyek window. |
+| `close_window` | `Ctrl+w` | Close the current window. |
+| `toggle_fullscreen` | `F11` | Toggle fullscreen mode. |
+| `toggle_window_configuration` | `F12` | Toggle between single-window and two-window layout for portals. |
+| `toggle_one_window` | unbound | Open or close the helper window. |
+| `goto_window` | unbound | Open a searchable list of all open Sioyek windows and switch to the selected one. |
+| `maximize` | unbound | Maximize the current window. |
+
+## Smart navigation
+
+| Command | Default key | Description |
+|---------|-------------|-------------|
+| `keyboard_smart_jump` | `F` | Display keyboard labels next to all visible references; type a label to smart jump to that reference's target. |
+| `smart_jump_under_cursor` | unbound | Perform a smart jump to the reference under the mouse cursor. |
+| `open_link` | `f` | Display keyboard labels next to all visible PDF links; type a label to follow that link. |
+| `keyboard_overview` | unbound | Like `keyboard_smart_jump`, but opens the target in the overview window instead of jumping. |
+| `overview_under_cursor` | unbound | Open an overview of the reference under the mouse cursor without leaving the current reading position. |
+
+<AccordionGroup>
+  <Accordion title="How smart jump works">
+    Smart jump analyses the visible text for patterns that resemble references — figure numbers, table labels, equations, and bibliography citations — and attempts to locate their targets in the document. It works even when the PDF contains no clickable hyperlinks.
+
+    Right-click on any visible reference to trigger smart jump with the mouse. Press `F` to use the keyboard label interface.
+  </Accordion>
+  <Accordion title="Binding unbound commands">
+    Any command listed as **unbound** can be assigned a key in your `keys_user.config` file using the same syntax as the default config:
+
+    ```text
+    goto_window   gw
+    maximize      <C-m>
+    ```
+
+    Run the `keys_user` command inside Sioyek to open your user keys file directly.
+  </Accordion>
+</AccordionGroup>

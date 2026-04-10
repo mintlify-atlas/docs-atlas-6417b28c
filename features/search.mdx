@@ -1,0 +1,51 @@
+---
+title: "Searching and finding text across documents in Sioyek"
+description: "Full-text search across entire documents or scoped to the current chapter. Supports page range syntax, fuzzy matching, and configurable case sensitivity."
+---
+
+Sioyek's search works across the entire document or within a specific page range. A dedicated chapter search command automatically scopes the query to the current section, which is especially useful when a term appears many times throughout a long paper.
+
+## Basic search
+
+Press `/` or `Ctrl+F` to open the search bar and type your query. Results are highlighted in green as you type. Press `Enter` to confirm and jump to the first match.
+
+| Key | Action |
+|-----|--------|
+| `/` or `Ctrl+F` | Search the entire document |
+| `n` | Jump to the next search result |
+| `N` | Jump to the previous search result |
+
+<Tip>
+Prefix `n` with a number to skip ahead multiple results at once. For example, if you are on the 10th result and press `15n`, you jump to the 25th result.
+</Tip>
+
+## Chapter search
+
+Press `c/` or `c Ctrl+F` to search within the current chapter. The page range for the current lowest-level subchapter is automatically filled into the search query, so only results within that section are returned.
+
+This is useful when a term like "assumption" or "theorem" appears throughout a paper and you only want to find it in the section you are currently reading.
+
+## Page range syntax
+
+You can manually restrict a search to a range of pages using angle-bracket syntax:
+
+```text
+/<110,135>something
+```
+
+This searches pages 110 to 135 (inclusive) for the term `something`. Chapter search uses the same mechanism, just with the range filled in automatically.
+
+## Search configuration
+
+Add these options to your `prefs_user.config` file to change search behavior:
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `super_fast_search 1` | off | Use a pre-built index for faster search instead of scanning with MuPDF. Recommended for large documents. |
+| `case_sensitive_search 0` | `0` (off) | Set to `1` to make search case-sensitive. |
+| `smartcase_search 1` | off | Treat search as case-insensitive unless the query contains uppercase letters — similar to vim's `smartcase`. |
+| `fuzzy_searching 1` | off | Enable fuzzy matching so that minor typos or spelling variations still return results. |
+
+<Note>
+`smartcase_search` and `case_sensitive_search` are independent options. If you enable `smartcase_search`, it takes precedence over `case_sensitive_search` when the query contains uppercase letters.
+</Note>

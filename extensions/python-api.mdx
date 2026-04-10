@@ -1,0 +1,272 @@
+---
+title: "Python API for scripting and extending Sioyek"
+description: "Use Sioyek's Python API to read annotations, control the viewer programmatically, and build custom extensions using the Sioyek and Document classes."
+---
+
+Sioyek exposes a Python API that lets you read and write annotations stored in its SQLite database, and control a running Sioyek instance by sending commands through the CLI. You can use this API to build scripts that automate annotation workflows, export highlights, or drive Sioyek from external tools.
+
+## Installation
+
+Install the required Python dependencies before using the API:
+
+```bash
+pip install pymupdf regex
+```
+
+The API lives in `scripts/sioyek.py` in the Sioyek repository. Place it on your `PYTHONPATH` or copy it into the same directory as your script.
+
+## The `Sioyek` class
+
+`Sioyek` is the main entry point. It connects to Sioyek's two SQLite databases and provides methods to send commands to the running instance.
+
+<ParamField path="sioyek_path" type="str" required>
+  Absolute path to the Sioyek executable.
+</ParamField>
+
+<ParamField path="local_database_path" type="str">
+  Path to `local.db`. Stores per-machine data such as the document hash map. Required when reading document paths.
+</ParamField>
+
+<ParamField path="shared_database_path" type="str">
+  Path to `shared.db`. Stores annotations (highlights and bookmarks) that are synced across machines.
+</ParamField>
+
+```python
+from sioyek import Sioyek
+
+sioyek = Sioyek(
+    sioyek_path="/usr/bin/sioyek",
+    local_database_path="/home/user/.local/share/sioyek/local.db",
+    shared_database_path="/home/user/.local/share/sioyek/shared.db"
+)
+```
+
+<Note>
+  Both database paths are optional. Omit `local_database_path` if you only need to send commands, and omit `shared_database_path` if you do not need to read or write annotations.
+</Note>
+
+## Sending commands
+
+The `run_command` method sends a command to the running Sioyek instance using the `--execute-command` CLI flag. By default it passes `--nofocus` so the Sioyek window does not steal focus.
+
+```python
+# Send a command with no data
+sioyek.run_command("toggle_dark_mode")
+
+# Send a command with a data argument
+sioyek.run_command("search", "quantum mechanics")
+```
+
+The class provides convenience wrappers for every built-in command:
+
+```python
+sioyek.goto_page_with_page_number("42")
+sioyek.set_mark("a")
+sioyek.goto_mark("a")
+sioyek.search("entropy")
+sioyek.toggle_dark_mode()
+sioyek.zoom_in()
+sioyek.zoom_out()
+sioyek.fit_to_page_width()
+sioyek.next_chapter()
+sioyek.open_document("/path/to/paper.pdf")
+sioyek.add_bookmark("important section")
+sioyek.add_highlight("y")
+sioyek.embed_annotations()
+sioyek.reload()
+```
+
+Pass `focus=True` to any method if you want Sioyek to take focus after the command:
+
+```python
+sioyek.goto_page_with_page_number("1", focus=True)
+```
+
+### CLI equivalent
+
+Every `run_command` call translates directly to a CLI invocation:
+
+```bash
+# No data
+sioyek --nofocus --execute-command toggle_dark_mode
+
+# With data
+sioyek --nofocus --execute-command search --execute-command-data "entropy"
+
+# With focus (omits --nofocus)
+sioyek --execute-command goto_page_with_page_number --execute-command-data "42"
+```
+
+## The `Document` class
+
+Use `sioyek.get_document()` to open a PDF file and access its annotations:
+
+```python
+doc = sioyek.get_document("/path/to/paper.pdf")
+
+highlights = doc.get_highlights()
+bookmarks  = doc.get_bookmarks()
+```
+
+`get_document` returns a `Document` instance that wraps a `fitz` (PyMuPDF) document and the Sioyek database connection.
+
+## Working with highlights
+
+`get_highlights()` returns a list of `Highlight` objects read from the shared database.
+
+<AccordionGroup>
+  <Accordion title="Highlight properties">
+
+| Property | Type | Description |
+|---|---|---|
+| `text` | `str` | The highlighted text content. |
+| `highlight_type` | `str` | A single letter (`a`–`z`) identifying the highlight color type. |
+| `selection_begin` | `tuple[float, float]` | Absolute `(x, y)` of the start of the selection. |
+| `selection_end` | `tuple[float, float]` | Absolute `(x, y)` of the end of the selection. |
+
+  </Accordion>
+  <Accordion title="Highlight methods">
+
+| Method | Returns | Description |
+|---|---|---|
+| `get_begin_document_pos()` | `DocumentPos` | Page-relative position of the selection start. |
+| `get_end_document_pos()` | `DocumentPos` | Page-relative position of the selection end. |
+
+  </Accordion>
+</AccordionGroup>
+
+```python
+for highlight in doc.get_highlights():
+    print(highlight.text)
+    print(highlight.highlight_type)
+    pos = highlight.get_begin_document_pos()
+    print(f"Page {pos.page}, offset ({pos.offset_x}, {pos.offset_y})")
+```
+
+## Working with bookmarks
+
+`get_bookmarks()` returns a list of `Bookmark` objects read from the shared database.
+
+<AccordionGroup>
+  <Accordion title="Bookmark properties">
+
+| Property | Type | Description |
+|---|---|---|
+| `description` | `str` | The bookmark label text. |
+| `y_offset` | `float` | Absolute vertical offset of the bookmark position. |
+
+  </Accordion>
+  <Accordion title="Bookmark methods">
+
+| Method | Returns | Description |
+|---|---|---|
+| `get_document_position()` | `tuple[int, float]` | `(page_number, offset_y)` within the document. |
+
+  </Accordion>
+</AccordionGroup>
+
+```python
+for bookmark in doc.get_bookmarks():
+    page, y = bookmark.get_document_position()
+    print(f"Page {page}: {bookmark.description}")
+```
+
+## Position dataclasses
+
+The API uses two dataclasses to represent positions within a document:
+
+```python
+@dataclass
+class DocumentPos:
+    page: int        # Zero-based page number
+    offset_x: float  # Horizontal offset within the page
+    offset_y: float  # Vertical offset within the page
+
+@dataclass
+class AbsoluteDocumentPos:
+    offset_x: float  # Horizontal offset across the full document
+    offset_y: float  # Vertical offset accumulated across all pages
+```
+
+Use `doc.to_absolute(document_pos)` and `doc.to_document(absolute_pos)` to convert between the two representations.
+
+## Embedding annotations into the PDF
+
+Sioyek stores highlights and bookmarks in its own database, which other PDF readers cannot see. Use `embed_new_annotations` to write them as standard PDF annotations into the file itself:
+
+```python
+doc.embed_new_annotations(save=True)
+```
+
+Only annotations not already present in the PDF are written, so calling this multiple times is safe.
+
+You can supply a `colormap` to control the color each highlight type gets in the output PDF. Colors are RGB tuples with values in `[0.0, 1.0]`:
+
+```python
+doc.embed_new_annotations(save=True, colormap={
+    'y': (1.0, 1.0, 0.0),   # yellow
+    'r': (1.0, 0.0, 0.06),  # red
+    'b': (0.0, 0.46, 0.86), # blue
+})
+```
+
+The `embed_annotations_in_file.py` script in the repository provides a full colormap covering all 26 highlight types and can be used as a standalone tool:
+
+```bash
+python embed_annotations_in_file.py \
+    /usr/bin/sioyek \
+    /path/to/local.db \
+    /path/to/shared.db \
+    /path/to/paper.pdf
+```
+
+After embedding, the script calls `sioyek.reload()` so the running instance picks up the updated file.
+
+## Dummy mode
+
+Enable dummy mode to print commands to stdout instead of executing them. This is useful for debugging scripts:
+
+```python
+sioyek.set_dummy_mode(True)
+
+sioyek.toggle_dark_mode()
+# prints: dummy mode, executing:  ['/usr/bin/sioyek', '--execute-command', 'toggle_dark_mode', '--nofocus']
+```
+
+## Closing the connection
+
+Call `close()` when you are done to close the database connections:
+
+```python
+doc.close()
+sioyek.close()
+```
+
+## Complete example
+
+The following script prints every highlight in a document grouped by type:
+
+```python
+from sioyek import Sioyek
+from collections import defaultdict
+
+sioyek = Sioyek(
+    sioyek_path="/usr/bin/sioyek",
+    local_database_path="/home/user/.local/share/sioyek/local.db",
+    shared_database_path="/home/user/.local/share/sioyek/shared.db",
+)
+
+doc = sioyek.get_document("/path/to/paper.pdf")
+
+by_type = defaultdict(list)
+for h in doc.get_highlights():
+    by_type[h.highlight_type].append(h.text)
+
+for highlight_type, texts in sorted(by_type.items()):
+    print(f"[{highlight_type}]")
+    for text in texts:
+        print(f"  {text}")
+
+doc.close()
+sioyek.close()
+```

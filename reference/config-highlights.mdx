@@ -1,0 +1,187 @@
+---
+title: "Highlight color configuration reference for Sioyek"
+description: "Configure the 26 named highlight colors (a–z) used by Sioyek's annotation system. Each highlight type has a customizable RGB color in prefs_user.config."
+---
+
+Sioyek provides 26 distinct highlight types, one for each letter of the alphabet. Each type has a default color and a descriptive name. To apply a highlight, select text with the mouse and press `h` followed by a letter — for example, `hy` highlights in Yellow, `hb` in Blue, `hr` in Red. All highlight colors can be customized in `prefs_user.config` using RGB values between 0.0 and 1.0 per channel.
+
+## Default color table
+
+The table below lists every highlight type with its default color name and RGB values.
+
+| Key | Name | Default RGB |
+|-----|------|-------------|
+| `a` | Amethyst | `0.94 0.64 1.00` |
+| `b` | Blue | `0.00 0.46 0.86` |
+| `c` | Caramel | `0.60 0.25 0.00` |
+| `d` | Damson | `0.30 0.00 0.36` |
+| `e` | Ebony | `0.10 0.10 0.10` |
+| `f` | Forest | `0.00 0.36 0.19` |
+| `g` | Green | `0.17 0.81 0.28` |
+| `h` | Honeydew | `1.00 0.80 0.60` |
+| `i` | Iron | `0.50 0.50 0.50` |
+| `j` | Jade | `0.58 1.00 0.71` |
+| `k` | Khaki | `0.56 0.49 0.00` |
+| `l` | Lime | `0.62 0.80 0.00` |
+| `m` | Mallow | `0.76 0.00 0.53` |
+| `n` | Navy | `0.00 0.20 0.50` |
+| `o` | Orpiment | `1.00 0.64 0.02` |
+| `p` | Pink | `1.00 0.66 0.73` |
+| `q` | Quagmire | `0.26 0.40 0.00` |
+| `r` | Red | `1.00 0.00 0.06` |
+| `s` | Sky | `0.37 0.95 0.95` |
+| `t` | Turquoise | `0.00 0.60 0.56` |
+| `u` | Uranium | `0.88 1.00 0.40` |
+| `v` | Violet | `0.45 0.04 1.00` |
+| `w` | Wine | `0.60 0.00 0.00` |
+| `x` | Xanthin | `1.00 1.00 0.50` |
+| `y` | Yellow | `1.00 1.00 0.00` |
+| `z` | Zinnia | `1.00 0.31 0.02` |
+
+## Customizing colors
+
+Override any default color in `prefs_user.config` using the `highlight_color_<letter>` option. For example:
+
+```text
+# In prefs_user.config
+highlight_color_y   1.00 0.90 0.00   # slightly darker yellow
+highlight_color_b   0.20 0.60 1.00   # brighter blue
+```
+
+Changes take effect the next time you launch Sioyek.
+
+## Per-color options
+
+<AccordionGroup>
+  <Accordion title="highlight_color_a through highlight_color_z">
+    <ParamField body="highlight_color_a" type="RGB" default="0.94 0.64 1.00">
+      Color for highlight type `a` (Amethyst).
+    </ParamField>
+
+    <ParamField body="highlight_color_b" type="RGB" default="0.00 0.46 0.86">
+      Color for highlight type `b` (Blue).
+    </ParamField>
+
+    <ParamField body="highlight_color_c" type="RGB" default="0.60 0.25 0.00">
+      Color for highlight type `c` (Caramel).
+    </ParamField>
+
+    <ParamField body="highlight_color_d" type="RGB" default="0.30 0.00 0.36">
+      Color for highlight type `d` (Damson).
+    </ParamField>
+
+    <ParamField body="highlight_color_e" type="RGB" default="0.10 0.10 0.10">
+      Color for highlight type `e` (Ebony).
+    </ParamField>
+
+    <ParamField body="highlight_color_f" type="RGB" default="0.00 0.36 0.19">
+      Color for highlight type `f` (Forest).
+    </ParamField>
+
+    <ParamField body="highlight_color_g" type="RGB" default="0.17 0.81 0.28">
+      Color for highlight type `g` (Green).
+    </ParamField>
+
+    <ParamField body="highlight_color_h" type="RGB" default="1.00 0.80 0.60">
+      Color for highlight type `h` (Honeydew).
+    </ParamField>
+
+    <ParamField body="highlight_color_i" type="RGB" default="0.50 0.50 0.50">
+      Color for highlight type `i` (Iron).
+    </ParamField>
+
+    <ParamField body="highlight_color_j" type="RGB" default="0.58 1.00 0.71">
+      Color for highlight type `j` (Jade).
+    </ParamField>
+
+    <ParamField body="highlight_color_k" type="RGB" default="0.56 0.49 0.00">
+      Color for highlight type `k` (Khaki).
+    </ParamField>
+
+    <ParamField body="highlight_color_l" type="RGB" default="0.62 0.80 0.00">
+      Color for highlight type `l` (Lime).
+    </ParamField>
+
+    <ParamField body="highlight_color_m" type="RGB" default="0.76 0.00 0.53">
+      Color for highlight type `m` (Mallow).
+    </ParamField>
+
+    <ParamField body="highlight_color_n" type="RGB" default="0.00 0.20 0.50">
+      Color for highlight type `n` (Navy).
+    </ParamField>
+
+    <ParamField body="highlight_color_o" type="RGB" default="1.00 0.64 0.02">
+      Color for highlight type `o` (Orpiment).
+    </ParamField>
+
+    <ParamField body="highlight_color_p" type="RGB" default="1.00 0.66 0.73">
+      Color for highlight type `p` (Pink).
+    </ParamField>
+
+    <ParamField body="highlight_color_q" type="RGB" default="0.26 0.40 0.00">
+      Color for highlight type `q` (Quagmire).
+    </ParamField>
+
+    <ParamField body="highlight_color_r" type="RGB" default="1.00 0.00 0.06">
+      Color for highlight type `r` (Red).
+    </ParamField>
+
+    <ParamField body="highlight_color_s" type="RGB" default="0.37 0.95 0.95">
+      Color for highlight type `s` (Sky).
+    </ParamField>
+
+    <ParamField body="highlight_color_t" type="RGB" default="0.00 0.60 0.56">
+      Color for highlight type `t` (Turquoise).
+    </ParamField>
+
+    <ParamField body="highlight_color_u" type="RGB" default="0.88 1.00 0.40">
+      Color for highlight type `u` (Uranium).
+    </ParamField>
+
+    <ParamField body="highlight_color_v" type="RGB" default="0.45 0.04 1.00">
+      Color for highlight type `v` (Violet).
+    </ParamField>
+
+    <ParamField body="highlight_color_w" type="RGB" default="0.60 0.00 0.00">
+      Color for highlight type `w` (Wine).
+    </ParamField>
+
+    <ParamField body="highlight_color_x" type="RGB" default="1.00 1.00 0.50">
+      Color for highlight type `x` (Xanthin).
+    </ParamField>
+
+    <ParamField body="highlight_color_y" type="RGB" default="1.00 1.00 0.00">
+      Color for highlight type `y` (Yellow). This is the most commonly used highlight type.
+    </ParamField>
+
+    <ParamField body="highlight_color_z" type="RGB" default="1.00 0.31 0.02">
+      Color for highlight type `z` (Zinnia).
+    </ParamField>
+  </Accordion>
+</AccordionGroup>
+
+## Related options
+
+<ParamField body="adjust_annotation_colors_for_dark_mode" type="0 or 1">
+  When set to `1`, Sioyek adjusts highlight colors automatically when dark mode is active to maintain legibility against dark backgrounds.
+
+  ```text
+  adjust_annotation_colors_for_dark_mode    1
+  ```
+</ParamField>
+
+<ParamField body="exact_highlight_select" type="0 or 1">
+  When set to `1`, Sioyek matches highlights to text using exact character-level positions. This can improve accuracy when working with documents that have complex text layouts.
+
+  ```text
+  exact_highlight_select    1
+  ```
+</ParamField>
+
+<ParamField body="highlight_delete_threshold" type="float">
+  Maximum distance in points between a click and an existing highlight for the click to be interpreted as selecting that highlight (for deletion or inspection). Increase this value if you find it difficult to click on narrow highlights.
+
+  ```text
+  highlight_delete_threshold    10.0
+  ```
+</ParamField>

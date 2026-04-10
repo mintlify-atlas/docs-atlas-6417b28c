@@ -1,0 +1,62 @@
+---
+title: "Portals: multi-location document viewing in Sioyek"
+description: "Link two document locations so both display simultaneously. The helper window auto-tracks the nearest portal as you read — ideal for multi-monitor setups."
+---
+
+When reading a paper, it is common to encounter a paragraph that references a figure or table located far from the current page. Jumping back and forth interrupts your reading flow. Portals solve this by linking a reading location to a destination location; Sioyek then displays the destination in a separate helper window that updates automatically as you read.
+
+Portals are most effective with two monitors: keep the main document on one screen and the helper window showing referenced figures on the other.
+
+## Creating a portal
+
+<Steps>
+  <Step title="Navigate to the source paragraph">
+    Go to the paragraph in the document that references the figure, table, or section you want to keep in view.
+  </Step>
+  <Step title="Press p to set the source">
+    Press `p`. Sioyek enters portal creation mode and marks your current location as the portal source.
+  </Step>
+  <Step title="Navigate to the destination">
+    Scroll or jump to the figure or section you want to link to.
+  </Step>
+  <Step title="Press p again to set the destination">
+    Press `p` a second time. Sioyek creates the portal with your current location as the destination.
+  </Step>
+  <Step title="Open the helper window">
+    Press `F12` to open the helper window. It automatically displays the destination of the portal closest to your current reading position.
+  </Step>
+</Steps>
+
+## Portal navigation
+
+| Key | Action |
+|-----|--------|
+| `p` | Enter portal creation mode (first press = source, second press = destination) |
+| `dp` | Delete the portal with the source closest to your current location |
+| `gp` or `Tab` | Jump to the destination of the nearest portal |
+| `P` or `Shift+Tab` | Edit the nearest portal — when you navigate away and call `prev_state`, the destination updates to your new location |
+| `F12` | Toggle the helper window open or closed |
+
+## How the helper window works
+
+The helper window continuously shows the destination of whichever portal has its source closest to your current position. As you scroll through the document, the helper window updates automatically — no manual action needed.
+
+<Note>
+If `should_use_multiple_monitors` is set to `1` in `prefs_user.config`, Sioyek will automatically open the helper window on a second monitor when it detects one on startup.
+</Note>
+
+## Editing portals
+
+If you created a portal but want to update where its destination points, press `P` (or `Shift+Tab`) to enter edit mode. Navigate to the new destination location, then press `Backspace` (`prev_state`) to confirm. The portal destination is updated to wherever you navigated.
+
+## Automatic portal destination from a watched folder
+
+You can configure Sioyek to watch a folder for new papers. If a new PDF is added to that folder while you are in portal creation mode (after pressing `p` for the first time), that new document automatically becomes the portal destination.
+
+Set the folder path in `prefs_user.config`:
+
+```ini
+paper_folder_path    /path/to/your/papers
+```
+
+This is useful when you download a referenced paper mid-reading — Sioyek will link it directly to your current reading position without extra steps.

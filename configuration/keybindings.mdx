@@ -1,0 +1,131 @@
+---
+title: "Customize keybindings in Sioyek"
+description: "How to override and create custom keybindings using keys_user.config, including syntax, modifier keys, multi-key sequences, and multi-command bindings."
+---
+
+Sioyek uses two keybinding files: a read-only defaults file (`keys.config`) that ships with the application, and a user-editable override file (`keys_user.config`) that takes highest priority. You only ever edit `keys_user.config` — every entry there silently overrides the matching default.
+
+## Opening the user keybinding file
+
+To open `keys_user.config` from within Sioyek, open the command palette and run the `keys_user` command.
+
+<Steps>
+  <Step title="Open the command palette">
+    Press `:` inside Sioyek to open the command input.
+  </Step>
+  <Step title="Run the keys_user command">
+    Type `keys_user` and press Enter. Sioyek opens the file in your default text editor.
+  </Step>
+  <Step title="Edit and save">
+    Add or change bindings, save the file, then restart Sioyek for the changes to take effect.
+  </Step>
+</Steps>
+
+<Tip>
+  Use `keys_user_all` instead of `keys_user` to open a list of all user key files when you have multiple config directories.
+</Tip>
+
+## Syntax
+
+Each line in a keybinding file maps a command to a key combination. The format is:
+
+```bash
+command  <key>
+```
+
+Blank lines and lines beginning with `#` are ignored as comments.
+
+### Modifier keys
+
+<AccordionGroup>
+  <Accordion title="Single key — no modifier">
+    ```bash
+    goto_beginning  gg
+    ```
+    Execute the command when the key is pressed with no modifier held.
+  </Accordion>
+  <Accordion title="Ctrl — <C-key>">
+    ```bash
+    search  <C-f>
+    ```
+    Execute the command when the key is pressed while holding Ctrl.
+  </Accordion>
+  <Accordion title="Shift — uppercase letter">
+    ```bash
+    goto_end  G
+    ```
+    An uppercase letter means Shift is held. `G` is Shift+g.
+  </Accordion>
+  <Accordion title="Alt — <A-key>">
+    ```bash
+    toggle_dark_mode  <A-d>
+    ```
+    Execute the command when the key is pressed while holding Alt.
+  </Accordion>
+  <Accordion title="Ctrl+Shift — <C-uppercase>">
+    ```bash
+    open_document_embedded_from_current_path  <C-O>
+    ```
+    An uppercase letter inside `<C-...>` means Ctrl and Shift are both held.
+  </Accordion>
+</AccordionGroup>
+
+### Multi-key sequences
+
+You can require the user to press multiple keys in sequence:
+
+```bash
+# Execute when g is pressed twice
+goto_beginning  gg
+
+# Execute when g is pressed then t is pressed
+goto_toc  gt
+
+# A more complex sequence: g, then Ctrl+n, then Shift+d, then t
+# g<C-n>Dt  some_command
+```
+
+### Multi-command bindings
+
+You can bind a single key to run several commands in order, separated by `;`:
+
+```bash
+command1;command2;command3  <keybinding>
+```
+
+For example, to jump to the top-right corner of the page (useful in two-column documents):
+
+```bash
+goto_top_of_page;goto_right_smart  zz
+```
+
+## Example: a typical keys_user.config
+
+```bash
+# Rebind screen_down from Space to Enter
+screen_down  <return>
+
+# Bind toggle_dark_mode to Alt+d
+toggle_dark_mode  <A-d>
+
+# Bind chapter_search to a custom prefix sequence
+chapter_search  cs
+
+# Run multiple commands with one key: jump to top-right corner
+goto_top_of_page;goto_right_smart  zz
+```
+
+## Compatibility and warnings
+
+<CardGroup cols={2}>
+  <Card title="Legacy keybind parsing" icon="clock-rotate-left">
+    Set `use_legacy_keybinds 1` in `prefs_user.config` to enable the old key parsing method. Only needed for backwards compatibility with very old config files.
+  </Card>
+  <Card title="Override warnings" icon="triangle-exclamation">
+    When `should_warn_about_user_key_override 1` is set in `prefs_user.config`, Sioyek warns you on the command line whenever a binding in one file redefines a key already defined in another file.
+  </Card>
+</CardGroup>
+
+<Note>
+  The default `keys.config` file is read-only and ships with Sioyek. Never edit it directly — your changes will be overwritten on updates. Always use `keys_user.config` for customizations.
+</Note>

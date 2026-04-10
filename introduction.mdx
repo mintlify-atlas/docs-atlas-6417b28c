@@ -1,0 +1,55 @@
+---
+title: "Sioyek: PDF viewer built for academic reading"
+description: "Sioyek is a keyboard-driven PDF viewer for research papers and textbooks, with smart jump, portals, visual scroll, highlights, and a Python scripting API."
+---
+
+Sioyek is a PDF viewer built for people who read academic papers and textbooks seriously. Where most PDF viewers treat every document the same, Sioyek is designed around the specific challenges of academic reading: references that lead to figures dozens of pages away, bibliography entries you need to look up, and the need to hold two locations in mind at once. Every feature — from smart jump to portals to the visual scroll ruler — exists to solve a real friction point in that kind of reading.
+
+<CardGroup cols={2}>
+  <Card title="Installation" icon="download" href="/installation">
+    Install Sioyek on Windows, macOS, or Linux using an official installer or your package manager
+  </Card>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Learn the essential keybindings and be productive in your first session
+  </Card>
+  <Card title="Navigation" icon="compass" href="/features/navigation">
+    Explore smart jump, table of contents, marks, and history navigation
+  </Card>
+  <Card title="Portals" icon="door-open" href="/features/portals">
+    Link two document locations and keep a referenced figure in view on a second monitor
+  </Card>
+</CardGroup>
+
+## What makes Sioyek different
+
+### Smart jump
+
+When you press `F` over a figure reference or citation in the text, Sioyek jumps to the corresponding figure or bibliography entry — even when the PDF has no clickable links. Right-clicking on a reference opens a quick overview without losing your place. Middle-clicking or shift-middle-clicking on a bibliography item searches it in Google Scholar or Libgen.
+
+### Portals
+
+A portal links a source location in your document to a destination location. Once a portal is set, Sioyek shows the destination in a helper window — typically placed on a second monitor. As you scroll through the document, the helper window automatically updates to show whichever portal destination is closest to your current position. This is the most effective way to read a section that repeatedly references a figure far away in the document.
+
+### Visual scroll and the reading ruler
+
+Visual scroll mode (`F7`) activates a reading ruler that highlights one line at a time. The mouse wheel and `j`/`k` keys move the ruler line by line rather than scrolling the page. This keeps your eye anchored to a specific line and reduces the mental overhead of tracking your position through dense paragraphs.
+
+### Annotations
+
+Sioyek stores highlights, bookmarks, and marks in a local SQLite database, separate from the PDF file. Highlights support 26 named color types (a–z), each configurable in `prefs_user.config`. Bookmarks are global, named with a text string, and searchable across all documents. Marks are single-character named positions, with lowercase marks local to the current document and uppercase marks global.
+
+### Python API and custom commands
+
+Sioyek exposes a Python API and a `--execute-command` CLI flag. You can write scripts that read annotations from the database, control navigation, or integrate with external tools. Custom shell commands can be defined in `prefs_user.config` and bound to keys in `keys_user.config`.
+
+### Keyboard-driven design
+
+Sioyek is designed to be used without a mouse. Navigation, search, annotation, and all other operations have keyboard bindings. The default bindings follow vim conventions where it makes sense — `gg` to go to the beginning, `G` to go to the end, `/` to search, `` ` `` to jump to a mark — so the learning curve is shallow for anyone familiar with vim.
+
+### Cross-platform
+
+Sioyek runs on Windows, macOS, and Linux. Official installers are available on the [releases page](https://github.com/ahrm/sioyek/releases). Third-party packages are available for Arch Linux (AUR), Alpine, Debian, Ubuntu, NixOS, openSUSE, and Flathub.
+
+<Note>
+  All keybindings shown in this documentation are the defaults from `keys.config`. You can override any of them by adding entries to `keys_user.config`.
+</Note>

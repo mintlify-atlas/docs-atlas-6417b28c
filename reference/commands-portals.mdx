@@ -1,0 +1,99 @@
+---
+title: "Sioyek portal and overview command reference and keybindings"
+description: "Complete reference for Sioyek's portal and overview commands — creating, editing, and navigating portals plus the overview window system."
+---
+
+Portals are Sioyek's mechanism for linking two locations in a document — or across documents — so that a helper window can continuously display the destination while you read. The overview window provides a non-disruptive peek at a reference location without losing your place. Commands marked **unbound** require a keybinding in `keys_user.config`.
+
+## Portals
+
+| Command | Default key | Description |
+|---------|-------------|-------------|
+| `portal` | `p` | Set the current location as the portal source. Press again at the destination to complete and create the portal. |
+| `delete_portal` | `dp` | Delete the portal whose source is closest to the current location. |
+| `goto_portal` | `gp`, `Tab` | Jump to the destination of the closest portal. |
+| `edit_portal` | `P`, `Shift+Tab` | Jump to the portal destination; any location or zoom changes you make are saved back to the portal when you return with `prev_state`. |
+| `goto_portal_list` | unbound | Open a searchable list of all portals in the current document. |
+| `create_visible_portal` | unbound | Create a portal from the current location to the region currently visible in the helper window. |
+| `goto_ruler_portal` | unbound | Jump to the portal destination associated with the line currently highlighted by the visual ruler. |
+| `overview_to_portal` | unbound | Open the overview window showing the destination of the closest portal. |
+| `overview_to_ruler_portal` | unbound | Open the overview window showing the destination of the portal associated with the current ruler line. |
+| `portal_to_definition` | `]` | Create a portal from the current location to the definition referenced in the ruler-highlighted line. |
+| `portal_to_link` | unbound | Create a portal from the current location to the target of the PDF link under the cursor. |
+| `portal_to_overview` | unbound | Create a portal from the current location to the position shown in the overview window. |
+
+<Note>
+Portals work best with a two-window layout. Press `F12` to toggle between single-window and two-window configurations. In two-window mode, the helper window continuously tracks the portal destination as you read.
+</Note>
+
+## Definitions
+
+| Command | Default key | Description |
+|---------|-------------|-------------|
+| `goto_definition` | `Ctrl+]` | While the visual ruler highlights a line, jump to the location of the reference in that line (e.g., a figure, table, or bibliography entry). |
+| `overview_definition` | `l` | Like `goto_definition`, but show the referenced location in the overview window without leaving your current position. |
+| `portal_to_definition` | `]` | Like `goto_definition`, but create a portal to the referenced location instead of jumping there. |
+
+<Tip>
+Activate the visual ruler by right-clicking or using `enter_visual_mark_mode`, then move it line by line with `j`/`k`. Once the ruler highlights a line containing a reference, use `Ctrl+]`, `l`, or `]` to act on that reference.
+</Tip>
+
+## Overview window
+
+| Command | Default key | Description |
+|---------|-------------|-------------|
+| `keyboard_overview` | unbound | Display keyboard labels next to all visible references; type a label to open that reference in the overview window. |
+| `overview_under_cursor` | unbound | Open the overview window showing the reference target under the mouse cursor. |
+| `close_overview` | unbound | Close the overview window. |
+| `next_overview` | unbound | If multiple possible preview locations exist for the current reference, move to the next one. |
+| `previous_overview` | unbound | If multiple possible preview locations exist for the current reference, move to the previous one. |
+| `goto_overview` | unbound | Jump to the location currently displayed in the overview window. |
+| `zoom_in_overview` | unbound | Zoom in within the overview window. |
+| `zoom_out_overview` | unbound | Zoom out within the overview window. |
+| `move_left_in_overview` | unbound | Pan the overview window to the left. |
+| `move_right_in_overview` | unbound | Pan the overview window to the right. |
+| `overview_next_item` | unbound | Move to the next search result within the overview window. |
+| `overview_prev_item` | unbound | Move to the previous search result within the overview window. |
+
+## Visual mark
+
+| Command | Default key | Description |
+|---------|-------------|-------------|
+| `enter_visual_mark_mode` | unbound | Place the visual ruler at the center of the screen. |
+| `move_visual_mark_down` | `j`, `Down` | Move the visual ruler down to the next line. |
+| `move_visual_mark_up` | `k`, `Up` | Move the visual ruler up to the previous line. |
+| `move_visual_mark_next` | unbound | Move the visual ruler to the next line (alternative to `move_visual_mark_down`). |
+| `move_visual_mark_prev` | unbound | Move the visual ruler to the previous line (alternative to `move_visual_mark_up`). |
+| `visual_mark_under_cursor` | unbound | Place the visual ruler on the line under the mouse cursor. |
+| `close_visual_mark` | unbound | Exit visual mark (ruler) mode. |
+
+## Links
+
+| Command | Default key | Description |
+|---------|-------------|-------------|
+| `open_link` | `f` | Display keyboard labels next to all visible PDF links; type a label to follow that link. |
+| `overview_link` | unbound | Open an overview of the target of the PDF link under the cursor without navigating away. |
+| `goto_link` | unbound | Jump directly to the target of the PDF link under the cursor. |
+| `portal_to_link` | unbound | Create a portal from the current location to the target of the PDF link under the cursor. |
+| `delete_link` | unbound | Delete the PDF link under the cursor. |
+| `edit_link` | unbound | Edit the target of the PDF link under the cursor. |
+| `toggle_highlight` | `F1` | Toggle whether Sioyek visually highlights PDF links in the document. |
+
+<AccordionGroup>
+  <Accordion title="Creating a portal step by step">
+    <Steps>
+      <Step title="Set the source">
+        Navigate to the location in your document where you want the portal to originate — typically the passage you are reading. Press `p`.
+      </Step>
+      <Step title="Navigate to the destination">
+        Move to the location you want the portal to point to — for example, the figure or table referenced by the passage. This can be on any page or in any open document.
+      </Step>
+      <Step title="Complete the portal">
+        Press `p` again. Sioyek creates the portal. In two-window mode (`F12`), the helper window will now track this destination whenever you are near the portal source.
+      </Step>
+    </Steps>
+  </Accordion>
+  <Accordion title="Editing a portal destination">
+    Press `P` (or `Shift+Tab`) to jump to the portal destination in edit mode. Scroll or zoom to the exact view you want. When you press `Backspace` to return, Sioyek updates the portal destination to match your current location and zoom level.
+  </Accordion>
+</AccordionGroup>

@@ -1,0 +1,126 @@
+---
+title: "Sioyek miscellaneous command reference and keybindings"
+description: "Reference for Sioyek's display toggles, reading modes, config file shortcuts, scripting hooks, drawing, and utility commands with default keybindings."
+---
+
+This page covers commands that do not fit neatly into navigation, annotation, or portal workflows — including display toggles, reading modes, config file shortcuts, scripting hooks, and utility operations. Commands marked **unbound** require a keybinding in `keys_user.config`.
+
+## Display toggles
+
+| Command | Default key | Description |
+|---------|-------------|-------------|
+| `toggle_dark_mode` | `F8` | Switch between light and dark (inverted) color schemes. |
+| `toggle_custom_color` | unbound | Toggle custom color mode, which applies the `custom_background_color` and `custom_text_color` values from `prefs_user.config`. |
+| `toggle_fullscreen` | `F11` | Toggle fullscreen mode. |
+| `toggle_presentation_mode` | `F5` | Toggle presentation mode. In this mode, one page fills the entire window and movement keys advance whole pages. |
+| `toggle_statusbar` | unbound | Show or hide the status bar at the bottom of the window. |
+| `toggle_titlebar` | unbound | Show or hide the window title bar. |
+| `toggle_highlight` | `F1` | Toggle visual highlighting of PDF links in the document. |
+
+<Note>
+`toggle_dark_mode` and `toggle_custom_color` are distinct modes. Dark mode inverts all colors globally; custom color mode applies specific foreground and background colors you configure. Binding both to the same key is not recommended, though `F8` defaults to dark mode only.
+</Note>
+
+## Reading modes
+
+| Command | Default key | Description |
+|---------|-------------|-------------|
+| `toggle_visual_scroll` | `F7` | Toggle visual scroll mode. In this mode, the mouse wheel moves the ruler up and down instead of scrolling the document. |
+| `toggle_mouse_drag_mode` | `F6` | Toggle mouse drag mode. When enabled, clicking and dragging pans the document instead of selecting text. |
+| `toggle_horizontal_scroll_lock` | unbound | Lock horizontal scrolling — prevents accidental sideways movement, which is useful with laptop touchpads. |
+| `toggle_synctex` | `F4` | Toggle SyncTeX mode. When enabled, right-clicking on the PDF opens the corresponding location in your LaTeX editor. |
+| `toggle_fastread` | unbound | Toggle fast-read mode, which highlights the first few characters of each word to guide eye movement. |
+| `toggle_text_mark` | unbound | Toggle text mark mode. |
+| `toggle_typing_mode` | unbound | Toggle typing mode. |
+
+## Config and files
+
+| Command | Default key | Description |
+|---------|-------------|-------------|
+| `prefs` | unbound | Open the default `prefs.config` file. |
+| `prefs_user` | unbound | Open the highest-priority user preferences file (`prefs_user.config`). |
+| `prefs_user_all` | unbound | Show a list of all `prefs_user.config` files discovered by Sioyek. |
+| `keys` | unbound | Open the default `keys.config` file. |
+| `keys_user` | unbound | Open the highest-priority user keys file (`keys_user.config`). |
+| `keys_user_all` | unbound | Show a list of all `keys_user.config` files discovered by Sioyek. |
+| `reload` | unbound | Reload the current document from disk. |
+| `reload_config` | unbound | Reload configuration files without restarting Sioyek. |
+
+<Tip>
+Bind `keys_user` and `prefs_user` to convenient keys so you can open your config files instantly from within Sioyek:
+
+```text
+keys_user   <C-k>
+prefs_user  <C-p>
+```
+</Tip>
+
+## Scripting and execution
+
+| Command | Default key | Description |
+|---------|-------------|-------------|
+| `command` | `:` | Open the command palette — a searchable list of all Sioyek commands. |
+| `execute` | unbound | Execute the entered text as a shell command. Use `%1` for the current file path and `%2` for the file name. |
+| `execute_macro` | unbound | Execute a macro (sequence of Sioyek commands). |
+| `external_search` | `s` | Search the selected text using the external search engine bound to the following letter (configured with `search_url_*` in `prefs_user.config`). |
+| `open_selected_url` | unbound | Open the selected text as a URL in the default browser. |
+
+<AccordionGroup>
+  <Accordion title="Defining custom shell commands">
+    You can define named shell commands in `prefs_user.config` and bind them to keys:
+
+    ```text
+    # prefs_user.config
+    new_command   _open_in_zathura   zathura %1
+    ```
+
+    ```text
+    # keys_user.config
+    _open_in_zathura   gz
+    ```
+
+    Inside the command string, `%1` expands to the full path of the current file and `%2` expands to the file name only. Additional variables like `%{paper_name}` are available for extension scripting.
+  </Accordion>
+  <Accordion title="Configuring external search engines">
+    Set up search engines in `prefs_user.config` using the `search_url_*` pattern, where `*` is any letter `a`–`z`:
+
+    ```text
+    search_url_g   https://www.google.com/search?q=
+    search_url_s   https://scholar.google.com/scholar?q=
+    ```
+
+    Select text in Sioyek, press `s`, then press the letter (`g` or `s` in this example) to open the search.
+  </Accordion>
+</AccordionGroup>
+
+## Utility
+
+| Command | Default key | Description |
+|---------|-------------|-------------|
+| `set_page_offset` | unbound | Set a page number offset so that Sioyek's displayed page numbers match the printed page numbers in the document. |
+| `set_status_string` | unbound | Display a custom message in the Sioyek status bar — primarily for use by extensions. |
+| `clear_status_string` | unbound | Clear the message set by `set_status_string`. |
+| `screenshot` | unbound | Save a screenshot of the current view to a file. |
+| `framebuffer_screenshot` | unbound | Save a screenshot of the raw framebuffer to a file. |
+| `copy_window_size_config` | unbound | Copy the current window size and position as config text to the clipboard, ready to paste into `prefs_user.config`. |
+| `enter_password` | unbound | Enter the password for a password-protected PDF. |
+| `quit` | `q` | Quit Sioyek (closes all windows). |
+| `new_window` | `Ctrl+t` | Open a new Sioyek window. |
+| `close_window` | `Ctrl+w` | Close the current window. |
+
+## Text-to-speech
+
+| Command | Default key | Description |
+|---------|-------------|-------------|
+| `start_reading` | unbound | Start reading the document aloud using the system text-to-speech engine. |
+| `stop_reading` | unbound | Stop text-to-speech reading. |
+
+## Drawing
+
+| Command | Default key | Description |
+|---------|-------------|-------------|
+| `toggle_freehand_drawing_mode` | unbound | Toggle freehand drawing mode, which lets you draw on the document with the mouse. |
+| `toggle_pen_drawing_mode` | unbound | Toggle pen drawing mode for stylus input. |
+| `undo_drawing` | unbound | Undo the last drawing action. |
+| `delete_freehand_drawings` | unbound | Delete all freehand drawings on the current page. |
+| `select_freehand_drawings` | unbound | Select freehand drawings for editing or deletion. |

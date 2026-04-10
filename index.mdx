@@ -1,97 +1,70 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: "Sioyek: PDF viewer for research papers and textbooks"
+description: "Sioyek is a keyboard-driven PDF viewer with smart navigation, annotations, portals, and a Python scripting API designed for academic reading."
 ---
 
-## Setting up
+Sioyek is a PDF viewer built for researchers and students who spend serious time reading papers and textbooks. It provides vim-inspired keyboard navigation, smart cross-reference jumping, a unique portal system for multi-monitor workflows, and a Python API for building custom extensions.
 
-Get your documentation site up and running in minutes.
-
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
-
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="Installation" icon="download" href="/installation">
+    Install Sioyek on Windows, macOS, or Linux in minutes
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Learn the essential commands and get reading immediately
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="Core Features" icon="star" href="/features/navigation">
+    Explore smart jump, portals, highlights, and visual scroll
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="Configuration" icon="sliders" href="/configuration/keybindings">
+    Customize keybindings and preferences to fit your workflow
   </Card>
-</Columns>
+</CardGroup>
 
-## Create beautiful pages
+## Why Sioyek?
 
-Everything you need to create world-class documentation.
+Sioyek is designed around one insight: reading academic PDFs is fundamentally different from reading a webpage. References lead to figures on other pages, bibliography items need to be looked up, and you often need to hold two locations in mind at once.
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
+<CardGroup cols={2}>
+  <Card title="Smart Jump" icon="arrow-right-to-bracket" href="/features/navigation">
+    Jump to figures, tables, and bibliography entries — even without clickable links in the PDF
   </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
+  <Card title="Portals" icon="door-open" href="/features/portals">
+    Link two document locations so a second monitor shows the referenced figure as you read
   </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
+  <Card title="Visual Scroll" icon="list" href="/features/visual-scroll">
+    A reading ruler highlights one line at a time, keeping your place as you move through dense text
   </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
+  <Card title="Rich Annotations" icon="highlighter" href="/features/annotations">
+    26-color highlights, named bookmarks, and marks — all searchable and stored locally
   </Card>
-</Columns>
+</CardGroup>
 
-## Need inspiration?
+## Get started
 
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+<Steps>
+  <Step title="Install Sioyek">
+    Download the installer for your platform from the [releases page](https://github.com/ahrm/sioyek/releases) or use a package manager like Homebrew.
+  </Step>
+  <Step title="Open a PDF">
+    Press `o` to open a file dialog, or launch Sioyek with a PDF file path as an argument. On first launch, a tutorial PDF opens automatically.
+  </Step>
+  <Step title="Learn the essential keys">
+    Use `j`/`k` to move the visual ruler line by line, `/` to search, `t` for table of contents, and `F` for smart jump. See the [quickstart](/quickstart) for the full essential set.
+  </Step>
+  <Step title="Customize your setup">
+    Edit `keys_user.config` and `prefs_user.config` to override any default keybinding or preference. Run the `prefs_user` command inside Sioyek to open the file directly.
+  </Step>
+</Steps>
+
+## Extensions and scripting
+
+Sioyek exposes a Python API and a `--execute-command` CLI flag that let you build powerful integrations — from automatic annotation export to AI-powered summaries.
+
+<CardGroup cols={2}>
+  <Card title="Python API" icon="python" href="/extensions/python-api">
+    Control Sioyek programmatically and read annotations from its SQLite database
+  </Card>
+  <Card title="Custom commands" icon="terminal" href="/extensions/custom-commands">
+    Define shell commands that run in the context of the current document
+  </Card>
+</CardGroup>

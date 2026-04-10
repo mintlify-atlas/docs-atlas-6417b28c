@@ -1,0 +1,98 @@
+{
+  "projectType": "saas",
+  "projectName": "Sioyek",
+  "projectDescription": "Sioyek is a keyboard-driven PDF viewer designed for reading research papers and textbooks, featuring smart navigation, annotations, portals, and a Python scripting API.",
+  "theme": "palm",
+  "primaryColor": "#ef7c04",
+  "lightColor": "#0497d5",
+  "darkColor": "#10110e",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Core Features",
+            "pages": [
+              "features/navigation",
+              "features/annotations",
+              "features/search",
+              "features/portals",
+              "features/visual-scroll"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "configuration/keybindings",
+              "configuration/preferences",
+              "configuration/synctex"
+            ]
+          },
+          {
+            "group": "Extensions & Scripting",
+            "pages": [
+              "extensions/python-api",
+              "extensions/custom-commands",
+              "extensions/external-tools"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Reference",
+        "groups": [
+          {
+            "group": "Command Reference",
+            "pages": [
+              "reference/commands-navigation",
+              "reference/commands-annotations",
+              "reference/commands-portals",
+              "reference/commands-misc"
+            ]
+          },
+          {
+            "group": "Configuration Reference",
+            "pages": [
+              "reference/config-display",
+              "reference/config-behavior",
+              "reference/config-highlights"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Smart Jump — navigate to figures and bibliography entries even without PDF links",
+    "Portals — link two locations across a document to view both simultaneously on multiple monitors",
+    "Visual Scroll Mode — line-by-line ruler-guided reading",
+    "Rich Annotations — bookmarks, marks, and 26-color highlights stored in a local SQLite database",
+    "Full-text search with chapter scoping and fuzzy matching",
+    "SyncTeX integration for bidirectional LaTeX source linking",
+    "Python scripting API for extension development",
+    "Keyboard-driven interface with vim-inspired keybindings",
+    "Presentation mode with prerendered page transitions",
+    "Cross-platform: Windows, macOS, Linux"
+  ],
+  "publicApiSurface": [
+    "Sioyek class (scripts/sioyek.py) — Python API for controlling sioyek programmatically",
+    "Document class — read and manipulate PDF documents via Python",
+    "Highlight class — access and embed highlight annotations",
+    "Bookmark class — access and embed bookmark annotations",
+    "--execute-command CLI flag — run built-in commands from external processes",
+    "--execute-command-data CLI flag — pass data to commands",
+    "new_command prefs config — define custom shell commands as sioyek commands",
+    "keys_user.config — user keybinding overrides",
+    "prefs_user.config — user preference overrides",
+    "search_url_* prefs — configurable external search engine URLs"
+  ]
+}
